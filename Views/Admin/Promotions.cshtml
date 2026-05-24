@@ -1,0 +1,52 @@
+@model List<VehicleRental.Models.Promotion>
+@{
+    ViewData["Title"] = "Quản lý khuyến mãi";
+    ViewData["ActiveMenu"] = "promotions";
+    Layout = "_AdminLayout";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2">
+    <p class="text-muted small mb-0">Thêm, sửa hoặc xóa mã khuyến mãi. Xóa mã sẽ gỡ liên kết khỏi đơn hàng (nếu có).</p>
+    <a asp-action="PromotionCreate" class="btn btn-accent fw-bold btn-sm">
+        <i class="fas fa-plus me-1"></i>Thêm khuyến mãi
+    </a>
+</div>
+
+<div class="bg-white rounded-xl shadow-soft">
+    <div class="table-responsive">
+        <table class="table table-custom mb-0">
+            <thead>
+                <tr>
+                    <th>Mã</th><th>Mô tả</th><th>Giảm giá</th><th>Điều kiện</th><th>Thời hạn</th><th>Đã dùng</th><th>Trạng thái</th><th class="text-end">Thao tác</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var p in Model)
+                {
+                    <tr>
+                        <td><code class="bg-light px-2 py-1 rounded fw-bold">@p.PromoCode</code></td>
+                        <td>@p.Description</td>
+                        <td class="fw-bold text-accent">
+                            @if (p.DiscountType == "Percent") { @($"{p.DiscountValue}%") }
+                            else { @($"{p.DiscountValue:N0}đ") }
+                        </td>
+                        <td><small>Đơn tối thiểu: @p.MinOrderValue.ToString("N0")đ</small></td>
+                        <td><small>@p.StartDate.ToString("dd/MM/yy") - @p.EndDate.ToString("dd/MM/yy")</small></td>
+                        <td>@p.UsedCount / @(p.UsageLimit?.ToString() ?? "∞")</td>
+                        <td>
+                            @if (p.IsValid) { <span class="badge bg-success">Hiệu lực</span> }
+                            else { <span class="badge bg-secondary">Hết hạn</span> }
+                        </td>
+                        <td class="text-end text-nowrap">
+                            <a asp-action="PromotionEdit" asp-route-id="@p.PromoId" class="btn btn-sm btn-outline-primary">Sửa</a>
+                            <form asp-action="PromotionDelete" asp-route-id="@p.PromoId" method="post" class="d-inline" onsubmit="return confirm('Xóa mã khuyến mãi này?');">
+                                @Html.AntiForgeryToken()
+                                <button type="submit" class="btn btn-sm btn-outline-danger">Xóa</button>
+                            </form>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

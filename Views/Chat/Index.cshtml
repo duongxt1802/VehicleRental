@@ -1,0 +1,48 @@
+﻿@model VehicleRental.Models.ChatConversationViewModel
+@{
+    ViewData["Title"] = "Chat hỗ trợ";
+}
+
+<div class="page-hero">
+    <div class="container">
+        <h1><i class="fas fa-comments me-3 text-warning"></i>Chat với hỗ trợ viên</h1>
+    </div>
+</div>
+
+<div class="container py-5">
+    <div class="bg-white rounded-xl shadow-soft p-4">
+        <div class="border-bottom pb-3 mb-3">
+            <h5 class="fw-bold mb-1">@Model.SelectedUserName</h5>
+            <small class="text-muted">Hỗ trợ thanh toán, khiếu nại</small>
+        </div>
+
+        <div style="max-height:420px;overflow:auto;" class="mb-3">
+            @if (!Model.Messages.Any())
+            {
+                <div class="text-muted text-center py-4">Chưa có tin nhắn . Hãy bắt dầu hỏi đáp với Admin/Staff</div>
+            }
+            else
+            {
+                @foreach (var m in Model.Messages)
+                {
+                    var mine = m.SenderUserId == Model.CurrentUserId;
+                    <div class="d-flex mb-2 @(mine ? "justify-content-end" : "justify-content-start")">
+                        <div class="p-2 rounded-3 @(mine ? "bg-warning-subtle" : "bg-light")" style="max-width:75%;">
+                            <div class="small">@m.Content</div>
+                            <div class="text-muted" style="font-size:.75rem;">@m.SentAt.ToString("dd/MM HH:mm")</div>
+                        </div>
+                    </div>
+                }
+            }
+        </div>
+
+        <form asp-action="Send" method="post">
+            @Html.AntiForgeryToken()
+            <input type="hidden" name="receiverUserId" value="@Model.SelectedUserId" />
+            <div class="input-group">
+                <input name="content" class="form-control" placeholder="Nhập nội dung..." />
+                <button class="btn btn-accent">Gui</button>
+            </div>
+        </form>
+    </div>
+</div>

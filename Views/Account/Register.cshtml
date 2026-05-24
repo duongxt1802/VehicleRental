@@ -1,0 +1,84 @@
+@model VehicleRental.Models.RegisterViewModel
+@{
+    ViewData["Title"] = "Đăng ký tài khoản";
+}
+
+<div style="background:linear-gradient(135deg,#1a1a2e,#0f3460);min-height:100vh;padding-top:80px;">
+    <div class="container py-5">
+        <div class="row justify-content-center">
+            <div class="col-md-7">
+                <div class="form-card">
+                    <div class="text-center mb-4">
+                        <h2 class="fw-bold" style="font-family:'Playfair Display',serif;">Tạo tài khoản</h2>
+                        <p class="text-muted">Đăng ký để trải nghiệm dịch vụ thuê xe tốt nhất</p>
+                    </div>
+                    <form asp-action="Register" method="post">
+                        @Html.AntiForgeryToken()
+                        <div asp-validation-summary="ModelOnly" class="alert alert-danger py-2"></div>
+                        <div class="row g-3">
+                            <div class="col-12">
+                                <label asp-for="FullName" class="form-label fw-semibold">Họ và tên <span class="text-danger">*</span></label>
+                                <input asp-for="FullName" class="form-control" placeholder="Nguyễn Văn A" />
+                                <span asp-validation-for="FullName" class="text-danger small"></span>
+                            </div>
+                            <div class="col-md-6">
+                                <label asp-for="Email" class="form-label fw-semibold">Email <span class="text-danger">*</span></label>
+                                <input asp-for="Email" class="form-control" placeholder="email@example.com" />
+                                <span asp-validation-for="Email" class="text-danger small"></span>
+                            </div>
+                            <div class="col-md-6">
+                                <label asp-for="Phone" class="form-label fw-semibold">Số điện thoại <span class="text-danger">*</span></label>
+                                <input asp-for="Phone" class="form-control" placeholder="09xxxxxxxx" />
+                                <span asp-validation-for="Phone" class="text-danger small"></span>
+                            </div>
+                            <div class="col-md-6">
+                                <label asp-for="Password" class="form-label fw-semibold">Mật khẩu <span class="text-danger">*</span></label>
+                                <input asp-for="Password" class="form-control" placeholder="Tối thiểu 6 ký tự" />
+                                <span asp-validation-for="Password" class="text-danger small"></span>
+                            </div>
+                            <div class="col-md-6">
+                                <label asp-for="ConfirmPassword" class="form-label fw-semibold">Xác nhận mật khẩu <span class="text-danger">*</span></label>
+                                <input asp-for="ConfirmPassword" class="form-control" placeholder="Nhập lại mật khẩu" />
+                                <span asp-validation-for="ConfirmPassword" class="text-danger small"></span>
+                            </div>
+                            <div class="col-12">
+                                <label asp-for="Address" class="form-label fw-semibold">Địa chỉ</label>
+                                <input asp-for="Address" class="form-control" placeholder="Số nhà, đường, quận, thành phố" />
+                            </div>
+                            <div class="col-12">
+                                <label asp-for="LicenseNo" class="form-label fw-semibold">Số bằng lái xe</label>
+                                <input asp-for="LicenseNo" class="form-control" placeholder="Số GPLX (nếu có)" />
+                                <div class="form-text">Bắt buộc khi thuê ô tô. Có thể cập nhật sau.</div>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label fw-semibold">Mã xác thực</label>
+                                <div class="input-group">
+                                    <span class="input-group-text fw-bold text-primary">@ViewBag.VerificationCode</span>
+                                    <input asp-for="VerificationCode" class="form-control" placeholder="Nhập mã bên trái" />
+                                </div>
+                                <span asp-validation-for="VerificationCode" class="text-danger small"></span>
+                            </div>
+                            <div class="col-12">
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" id="terms" required />
+                                    <label class="form-check-label small" for="terms">
+                                        Tôi đồng ý với <a href="#" class="text-accent">Điều khoản dịch vụ</a> và <a href="#" class="text-accent">Chính sách bảo mật</a>
+                                    </label>
+                                </div>
+                            </div>
+                            <div class="col-12">
+                                <button type="submit" class="btn btn-accent w-100 btn-lg fw-bold">
+                                    <i class="fas fa-user-plus me-2"></i>Tạo tài khoản
+                                </button>
+                            </div>
+                        </div>
+                    </form>
+                    <div class="text-center mt-3">
+                        <span class="text-muted small">Đã có tài khoản?</span>
+                        <a asp-controller="Account" asp-action="Login" class="text-accent fw-semibold ms-1">Đăng nhập</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

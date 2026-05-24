@@ -1,0 +1,95 @@
+@model VehicleRental.Models.Vehicle
+@{
+    ViewData["Title"] = "Chỉnh sửa: " + Model.ModelName;
+    ViewData["ActiveMenu"] = "vehicles";
+    Layout = "_AdminLayout";
+}
+
+<div class="bg-white rounded-xl shadow-soft p-4">
+    <form asp-action="VehicleEdit" method="post" enctype="multipart/form-data">
+        @Html.AntiForgeryToken()
+        <input asp-for="VehicleId" type="hidden" />
+        <input asp-for="CreatedAt" type="hidden" />
+        <div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
+        <div class="row g-3">
+            <div class="col-md-6">
+                <label asp-for="TypeId" class="form-label fw-semibold">Loại xe</label>
+                <select asp-for="TypeId" class="form-select" asp-items="@(new SelectList(ViewBag.VehicleTypes, "TypeId", "TypeName"))"></select>
+            </div>
+            <div class="col-md-6">
+                <label asp-for="BrandId" class="form-label fw-semibold">Hãng xe</label>
+                <select asp-for="BrandId" class="form-select" asp-items="@(new SelectList(ViewBag.Brands, "BrandId", "BrandName"))"></select>
+            </div>
+            <div class="col-md-6">
+                <label asp-for="ModelName" class="form-label fw-semibold">Tên xe <span class="text-danger">*</span></label>
+                <input asp-for="ModelName" class="form-control" />
+                <span asp-validation-for="ModelName" class="text-danger small"></span>
+            </div>
+            <div class="col-md-6">
+                <label asp-for="LicensePlate" class="form-label fw-semibold">Biển số <span class="text-danger">*</span></label>
+                <input asp-for="LicensePlate" class="form-control" />
+            </div>
+            <div class="col-md-3"><label asp-for="Year" class="form-label fw-semibold">Năm SX</label><input asp-for="Year" class="form-control" type="number" /></div>
+            <div class="col-md-3"><label asp-for="Color" class="form-label fw-semibold">Màu sắc</label><input asp-for="Color" class="form-control" /></div>
+            <div class="col-md-3"><label asp-for="Seats" class="form-label fw-semibold">Số chỗ</label><input asp-for="Seats" class="form-control" type="number" /></div>
+            <div class="col-md-3"><label asp-for="Mileage" class="form-label fw-semibold">Số KM</label><input asp-for="Mileage" class="form-control" type="number" /></div>
+            <div class="col-md-6">
+                <label asp-for="FuelType" class="form-label fw-semibold">Nhiên liệu</label>
+                <select asp-for="FuelType" class="form-select"><option>Xăng</option><option>Dầu</option><option>Điện</option></select>
+            </div>
+            <div class="col-md-6">
+                <label asp-for="Transmission" class="form-label fw-semibold">Hộp số</label>
+                <select asp-for="Transmission" class="form-select"><option>Số tự động</option><option>Số sàn</option></select>
+            </div>
+            <div class="col-md-6">
+                <label asp-for="PricePerDay" class="form-label fw-semibold">Giá/ngày (đồng) <span class="text-danger">*</span></label>
+                <input asp-for="PricePerDay" class="form-control" type="number" step="1000" />
+            </div>
+            <div class="col-md-6"><label asp-for="PricePerHour" class="form-label fw-semibold">Giá/giờ</label><input asp-for="PricePerHour" class="form-control" type="number" step="1000" /></div>
+            <div class="col-12">
+                <label asp-for="ThumbnailUrl" class="form-label fw-semibold">URL ảnh đại diện (tuỳ chọn)</label>
+                <input asp-for="ThumbnailUrl" class="form-control" placeholder="Để trống nếu chỉ dùng ảnh tải lên bên dưới" />
+            </div>
+            <div class="col-12">
+                <label class="form-label fw-semibold">Thêm ảnh JPG/PNG</label>
+                <input type="file" name="images" multiple accept=".jpg,.jpeg,.png,image/jpeg,image/png" class="form-control" />
+                <div class="form-text">Nếu xe chưa có ảnh, ảnh đầu tiên tải lên trở thành ảnh đại diện.</div>
+            </div>
+            @if (Model.VehicleImages.Any())
+            {
+                <div class="col-12">
+                    <span class="form-label fw-semibold d-block">Ảnh hiện có</span>
+                    <div class="d-flex flex-wrap gap-2 mt-1">
+                        @foreach (var im in Model.VehicleImages.OrderByDescending(i => i.IsPrimary).ThenBy(i => i.SortOrder))
+                        {
+                            <figure class="mb-0 text-center">
+                                <img src="@im.ImageUrl" alt="" class="rounded border" style="width:100px;height:72px;object-fit:cover;" />
+                                @if (im.IsPrimary) { <figcaption class="small text-accent">Đại diện</figcaption> }
+                            </figure>
+                        }
+                    </div>
+                </div>
+            }
+            <div class="col-12"><label asp-for="Description" class="form-label fw-semibold">Mô tả</label><textarea asp-for="Description" class="form-control" rows="3"></textarea></div>
+            <div class="col-md-6">
+                <label asp-for="Status" class="form-label fw-semibold">Trạng thái</label>
+                <select asp-for="Status" class="form-select">
+                    <option value="Available">Sẵn sàng</option>
+                    <option value="Rented">Đang thuê</option>
+                    <option value="Maintenance">Bảo dưỡng</option>
+                    <option value="Inactive">Ngừng hoạt động</option>
+                </select>
+            </div>
+            <div class="col-md-6">
+                <label asp-for="IsActive" class="form-label fw-semibold">Hiển thị</label>
+                <select asp-for="IsActive" class="form-select">
+                    <option value="true">Có</option><option value="false">Không</option>
+                </select>
+            </div>
+        </div>
+        <div class="mt-4 d-flex gap-2">
+            <button type="submit" class="btn btn-accent px-4"><i class="fas fa-save me-2"></i>Cập nhật</button>
+            <a asp-action="Vehicles" class="btn btn-outline-secondary">Hủy</a>
+        </div>
+    </form>
+</div>

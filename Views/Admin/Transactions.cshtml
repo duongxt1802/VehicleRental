@@ -1,0 +1,70 @@
+@model VehicleRental.Models.PaymentHistoryViewModel
+@{
+    ViewData["Title"] = "Lich su giao dich";
+    ViewData["ActiveMenu"] = "transactions";
+    Layout = "_AdminLayout";
+}
+
+<div class="row g-4 mb-4">
+    <div class="col-md-6">
+        <div class="stat-widget border-success">
+            <div class="text-muted small mb-1">Tong doanh thu da thu</div>
+            <div class="fw-bold fs-4">@Model.TotalPaidAmount.ToString("N0")đ</div>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="stat-widget border-info">
+            <div class="text-muted small mb-1">Tong giao dich da thanh toan</div>
+            <div class="fw-bold fs-4">@Model.PaidTransactionCount</div>
+        </div>
+    </div>
+</div>
+
+<div class="bg-white rounded-xl shadow-soft p-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h5 class="fw-bold mb-0">Tat ca giao dich</h5>
+    </div>
+
+    <div class="table-responsive">
+        <table class="table table-custom">
+            <thead>
+                <tr>
+                    <th>#</th>
+                    <th>Khach hang</th>
+                    <th>Don hang</th>
+                    <th>Phuong tien</th>
+                    <th>So tien</th>
+                    <th>Phuong thuc</th>
+                    <th>Trang thai</th>
+                    <th>Ngay thanh toan</th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (!Model.Payments.Any())
+                {
+                    <tr><td colspan="8" class="text-center text-muted py-4">Chua co giao dich.</td></tr>
+                }
+                else
+                {
+                    @foreach (var p in Model.Payments)
+                    {
+                        <tr>
+                            <td>#@p.PaymentId</td>
+                            <td>@p.Booking?.User?.FullName</td>
+                            <td><a asp-action="BookingDetails" asp-route-id="@p.BookingId">#@p.BookingId</a></td>
+                            <td>@p.Booking?.Vehicle?.Brand?.BrandName @p.Booking?.Vehicle?.ModelName</td>
+                            <td class="fw-bold">@p.Amount.ToString("N0")đ</td>
+                            <td>@p.PaymentMethod</td>
+                            <td>
+                                <span class="badge bg-@(p.PaymentStatus == "Paid" ? "success" : "warning")">
+                                    @p.PaymentStatus
+                                </span>
+                            </td>
+                            <td>@(p.PaidAt?.ToString("dd/MM/yyyy HH:mm") ?? "--")</td>
+                        </tr>
+                    }
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

@@ -1,0 +1,61 @@
+@model List<VehicleRental.Models.Booking>
+@{
+    ViewData["Title"] = "Quản lý đơn thuê";
+    ViewData["ActiveMenu"] = "bookings";
+    Layout = "_AdminLayout";
+}
+
+<div class="d-flex gap-2 mb-4 flex-wrap">
+    <a asp-action="Bookings" class="btn btn-sm @(ViewBag.CurrentStatus == null ? "btn-dark" : "btn-outline-secondary")">Tất cả</a>
+    <a asp-action="Bookings" asp-route-status="Pending" class="btn btn-sm @(ViewBag.CurrentStatus == "Pending" ? "btn-warning" : "btn-outline-warning")">Chờ xác nhận</a>
+    <a asp-action="Bookings" asp-route-status="Confirmed" class="btn btn-sm @(ViewBag.CurrentStatus == "Confirmed" ? "btn-info" : "btn-outline-info")">Đã xác nhận</a>
+    <a asp-action="Bookings" asp-route-status="Active" class="btn btn-sm @(ViewBag.CurrentStatus == "Active" ? "btn-primary" : "btn-outline-primary")">Đang thuê</a>
+    <a asp-action="Bookings" asp-route-status="Completed" class="btn btn-sm @(ViewBag.CurrentStatus == "Completed" ? "btn-success" : "btn-outline-success")">Hoàn thành</a>
+    <a asp-action="Bookings" asp-route-status="Cancelled" class="btn btn-sm @(ViewBag.CurrentStatus == "Cancelled" ? "btn-danger" : "btn-outline-danger")">Đã hủy</a>
+</div>
+
+<div class="bg-white rounded-xl shadow-soft">
+    <div class="table-responsive">
+        <table class="table table-custom mb-0">
+            <thead>
+                <tr><th>#</th><th>Khách hàng</th><th>Xe</th><th>Thời gian</th><th>Thanh toán</th><th>Tổng tiền</th><th>Trạng thái</th><th></th></tr>
+            </thead>
+            <tbody>
+                @foreach (var b in Model)
+                {
+                    <tr>
+                        <td><strong>#@b.BookingId</strong><br><small class="text-muted">@b.CreatedAt.ToString("dd/MM/yy")</small></td>
+                        <td>
+                            <div class="fw-semibold">@b.User?.FullName</div>
+                            <small class="text-muted">@b.User?.Phone</small>
+                        </td>
+                        <td>
+                            <div>@b.Vehicle?.ModelName</div>
+                            <small class="text-muted">@b.Vehicle?.Brand?.BrandName</small>
+                        </td>
+                        <td>
+                            <small>@b.StartDate.ToString("dd/MM") - @b.EndDate.ToString("dd/MM/yy")</small><br>
+                            <small class="text-muted">@b.TotalDays ngày</small>
+                        </td>
+                        <td>
+                            @{ var p = b.Payments.FirstOrDefault(); }
+                            @if (p != null)
+                            {
+                                <small class="d-block">@p.PaymentMethod</small>
+                                <span class="badge bg-@(p.PaymentStatus == "Success" ? "success" : "warning") badge-sm">
+                                    @(p.PaymentStatus == "Success" ? "Đã TT" : "Chờ TT")
+                                </span>
+                            }
+                        </td>
+                        <td class="fw-bold">@b.TotalAmount.ToString("N0")đ</td>
+                        <td><span class="badge bg-@b.StatusBadge">@b.StatusText</span></td>
+                        <td>
+                            <a asp-action="BookingDetails" asp-route-id="@b.BookingId"
+                               class="btn btn-sm btn-outline-secondary">Chi tiết</a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

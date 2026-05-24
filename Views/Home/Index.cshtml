@@ -1,0 +1,280 @@
+@{
+    ViewData["Title"] = "Trang chủ";
+    var vehicles = ViewBag.FeaturedVehicles as List<VehicleRental.Models.Vehicle> ?? new();
+    var types = ViewBag.VehicleTypes as List<VehicleRental.Models.VehicleType> ?? new();
+    var reviews = ViewBag.Reviews as List<VehicleRental.Models.Review> ?? new();
+}
+
+<!-- HERO -->
+<section class="hero-section">
+    <div class="container position-relative">
+        <div class="row align-items-center g-5">
+            <div class="col-lg-6 fade-in-up">
+                <div class="section-badge">🚗 Dịch vụ cho thuê xe uy tín</div>
+                <h1 class="hero-title mt-3">
+                    Thuê xe <span>dễ dàng</span>,<br>Di chuyển <span>thoải mái</span>
+                </h1>
+                <p class="hero-subtitle mt-4">
+                    Hơn @ViewBag.TotalVehicles phương tiện đa dạng, từ xe máy đến ô tô sang trọng.
+                    Đặt xe nhanh chóng, giá cả minh bạch, dịch vụ chuyên nghiệp.
+                </p>
+                <div class="d-flex gap-3 mt-4 flex-wrap">
+                    <a asp-controller="Vehicle" asp-action="Index" class="btn btn-accent btn-lg px-4">
+                        <i class="fas fa-search me-2"></i>Tìm xe ngay
+                    </a>
+                    <a asp-controller="Home" asp-action="About" class="btn btn-outline-light btn-lg px-4">
+                        Tìm hiểu thêm
+                    </a>
+                </div>
+                <div class="row g-3 mt-4">
+                    <div class="col-4 text-center">
+                        <div class="text-warning fw-bold fs-4">@ViewBag.TotalVehicles+</div>
+                        <div class="text-white-50 small">Phương tiện</div>
+                    </div>
+                    <div class="col-4 text-center">
+                        <div class="text-warning fw-bold fs-4">@ViewBag.TotalCustomers+</div>
+                        <div class="text-white-50 small">Khách hàng</div>
+                    </div>
+                    <div class="col-4 text-center">
+                        <div class="text-warning fw-bold fs-4">4.8★</div>
+                        <div class="text-white-50 small">Đánh giá</div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-6 fade-in-up delay-2">
+                <div class="search-box">
+                    <h5 class="fw-bold mb-4 text-dark"><i class="fas fa-search text-warning me-2"></i>Tìm xe phù hợp</h5>
+                    <form asp-controller="Vehicle" asp-action="Index" method="get">
+                        <div class="row g-3">
+                            <div class="col-12">
+                                <label class="form-label">Loại phương tiện</label>
+                                <select name="TypeId" class="form-select">
+                                    <option value="">-- Tất cả loại xe --</option>
+                                    @foreach (var t in types)
+                                    {
+                                        <option value="@t.TypeId">@t.TypeName</option>
+                                    }
+                                </select>
+                            </div>
+                            <div class="col-6">
+                                <label class="form-label">Ngày bắt đầu</label>
+                                <input type="date" name="StartDate" class="form-control" min="@DateTime.Today.ToString("yyyy-MM-dd")" />
+                            </div>
+                            <div class="col-6">
+                                <label class="form-label">Ngày kết thúc</label>
+                                <input type="date" name="EndDate" class="form-control" />
+                            </div>
+                            <div class="col-12">
+                                <button type="submit" class="btn btn-accent w-100 btn-lg">
+                                    <i class="fas fa-search me-2"></i>Tìm kiếm xe
+                                </button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- VEHICLE TYPES -->
+<section class="py-5" style="background: #1a1a2e;">
+    <div class="container">
+        <div class="text-center mb-4">
+            <div class="section-badge">Danh mục</div>
+            <h2 class="section-title mt-2" style="color:#fff;">Loại <span>phương tiện</span></h2>
+        </div>
+        <div class="row g-3 justify-content-center">
+            @foreach (var t in types)
+            {
+                <div class="col-6 col-md-4 col-lg-2">
+                    <a asp-controller="Vehicle" asp-action="Index" asp-route-TypeId="@t.TypeId" class="type-card d-block">
+                        <i class="fas @t.IconClass type-icon"></i>
+                        <div class="type-name">@t.TypeName</div>
+                        <div class="type-count">@t.Vehicles.Count(v => v.IsActive) xe</div>
+                    </a>
+                </div>
+            }
+        </div>
+    </div>
+</section>
+
+<!-- FEATURED VEHICLES -->
+<section class="py-5 bg-light">
+    <div class="container">
+        <div class="d-flex justify-content-between align-items-end mb-4">
+            <div>
+                <div class="section-badge">Nổi bật</div>
+                <h2 class="section-title mt-2">Xe <span>mới nhất</span></h2>
+            </div>
+            <a asp-controller="Vehicle" asp-action="Index" class="btn btn-dark-custom">
+                Xem tất cả <i class="fas fa-arrow-right ms-1"></i>
+            </a>
+        </div>
+        <div class="row g-4">
+            @foreach (var v in vehicles.Take(8))
+            {
+                <div class="col-sm-6 col-lg-3">
+                    <div class="vehicle-card card h-100">
+                        <div class="card-img-wrapper">
+                            @if (!string.IsNullOrEmpty(v.DisplayImageUrl))
+                            {
+                                <img src="@v.DisplayImageUrl" alt="@v.ModelName" />
+                            }
+                            else
+                            {
+                                <div class="no-vehicle-img">
+                                    <i class="fas @v.VehicleType?.IconClass fa-3x"></i>
+                                </div>
+                            }
+                            <span class="badge-status badge bg-@v.StatusBadge">@v.StatusText</span>
+                        </div>
+                        <div class="card-body d-flex flex-column">
+                            <div class="vehicle-brand">@v.Brand?.BrandName</div>
+                            <h6 class="vehicle-name">@v.ModelName</h6>
+                            <div class="vehicle-specs">
+                                @if (v.Seats.HasValue) { <span><i class="fas fa-user-friends"></i>@v.Seats chỗ</span> }
+                                @if (!string.IsNullOrEmpty(v.FuelType)) { <span><i class="fas fa-gas-pump"></i>@v.FuelType</span> }
+                                @if (v.Year.HasValue) { <span><i class="fas fa-calendar"></i>@v.Year</span> }
+                            </div>
+                            <div class="d-flex align-items-center gap-2 mb-3">
+                                <div class="stars">
+                                    @{ var avgRating = v.Reviews.Any() ? v.Reviews.Average(r => r.Rating) : 0; }
+                                    @for (int i = 1; i <= 5; i++)
+                                    {
+                                        if (i <= Math.Round(avgRating))
+                                        {
+                                            <i class="fas fa-star"></i>
+                                        }
+                                        else
+                                        {
+                                            <i class="fas fa-star opacity-25"></i>
+                                        }
+                                    }
+                                </div>
+                                <small class="text-muted">(@v.Reviews.Count)</small>
+                            </div>
+                            <div class="mt-auto">
+                                <div class="vehicle-price">
+                                    @v.PricePerDay.ToString("N0")đ<small>/ngày</small>
+                                </div>
+                                <div class="d-flex gap-2 mt-2">
+                                    <a asp-controller="Vehicle" asp-action="Details" asp-route-id="@v.VehicleId"
+                                       class="btn btn-outline-secondary btn-sm @(v.Status == "Available" ? "flex-fill" : "w-100")">Chi tiết</a>
+                                    @if (v.Status == "Available")
+                                    {
+                                        <a asp-controller="Booking" asp-action="Create" asp-route-vehicleId="@v.VehicleId"
+                                           class="btn btn-accent btn-sm flex-fill">Đặt xe</a>
+                                    }
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</section>
+
+<!-- WHY US -->
+<section class="py-5">
+    <div class="container">
+        <div class="text-center mb-5">
+            <div class="section-badge">Vì sao chọn chúng tôi</div>
+            <h2 class="section-title mt-2">Cam kết <span>chất lượng</span></h2>
+        </div>
+        <div class="row g-4">
+            <div class="col-md-6 col-lg-3">
+                <div class="text-center p-4">
+                    <div class="rounded-circle d-inline-flex align-items-center justify-content-center mb-3"
+                         style="width:70px;height:70px;background:rgba(245,166,35,0.15);">
+                        <i class="fas fa-shield-alt fa-2x" style="color:#f5a623;"></i>
+                    </div>
+                    <h6 class="fw-bold">An toàn & Đáng tin cậy</h6>
+                    <p class="text-muted small">Tất cả phương tiện đều được kiểm tra kỹ lưỡng, bảo hiểm đầy đủ trước khi cho thuê.</p>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-3">
+                <div class="text-center p-4">
+                    <div class="rounded-circle d-inline-flex align-items-center justify-content-center mb-3"
+                         style="width:70px;height:70px;background:rgba(40,167,69,0.15);">
+                        <i class="fas fa-dollar-sign fa-2x" style="color:#28a745;"></i>
+                    </div>
+                    <h6 class="fw-bold">Giá cả minh bạch</h6>
+                    <p class="text-muted small">Không phát sinh chi phí ẩn. Giá niêm yết rõ ràng, thanh toán tiện lợi nhiều hình thức.</p>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-3">
+                <div class="text-center p-4">
+                    <div class="rounded-circle d-inline-flex align-items-center justify-content-center mb-3"
+                         style="width:70px;height:70px;background:rgba(23,162,184,0.15);">
+                        <i class="fas fa-headset fa-2x" style="color:#17a2b8;"></i>
+                    </div>
+                    <h6 class="fw-bold">Hỗ trợ 24/7</h6>
+                    <p class="text-muted small">Đội ngũ hỗ trợ khách hàng luôn sẵn sàng phục vụ bất kể ngày đêm.</p>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-3">
+                <div class="text-center p-4">
+                    <div class="rounded-circle d-inline-flex align-items-center justify-content-center mb-3"
+                         style="width:70px;height:70px;background:rgba(220,53,69,0.15);">
+                        <i class="fas fa-map-marker-alt fa-2x" style="color:#dc3545;"></i>
+                    </div>
+                    <h6 class="fw-bold">Giao nhận tận nơi</h6>
+                    <p class="text-muted small">Dịch vụ giao xe tận nhà hoặc địa điểm bạn yêu cầu trong nội thành.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- REVIEWS -->
+@if (reviews.Any())
+{
+    <section class="py-5 bg-light">
+        <div class="container">
+            <div class="text-center mb-5">
+                <div class="section-badge">Phản hồi</div>
+                <h2 class="section-title mt-2">Khách hàng <span>nói gì</span></h2>
+            </div>
+            <div class="row g-4">
+                @foreach (var r in reviews.Take(3))
+                {
+                    <div class="col-md-4">
+                        <div class="review-card h-100">
+                            <div class="stars mb-2">
+                                @for (int i = 0; i < r.Rating; i++) { <i class="fas fa-star"></i> }
+                            </div>
+                            <p class="mb-3 text-muted fst-italic">
+                                "@(r.Comment != null && r.Comment.Length > 120 ? r.Comment.Substring(0, 120) + "..." : r.Comment)"
+                            </p>
+                            <div class="d-flex align-items-center gap-3">
+                                <div class="review-avatar">@(r.User?.FullName.FirstOrDefault())</div>
+                                <div>
+                                    <div class="fw-semibold">@r.User?.FullName</div>
+                                    <small class="text-muted">@r.CreatedAt.ToString("dd/MM/yyyy")</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                }
+            </div>
+        </div>
+    </section>
+}
+
+<!-- CTA -->
+<section class="py-5" style="background:linear-gradient(135deg,#f5a623,#e09510);">
+    <div class="container text-center">
+        <h2 class="fw-bold text-dark mb-3" style="font-family:'Playfair Display',serif;">Sẵn sàng đặt xe?</h2>
+        <p class="text-dark opacity-75 mb-4">Đăng ký ngay hôm nay và nhận ưu đãi 10% cho lần thuê đầu tiên!</p>
+        <div class="d-flex gap-3 justify-content-center">
+            <a asp-controller="Account" asp-action="Register" class="btn btn-dark btn-lg px-4 fw-bold">
+                <i class="fas fa-user-plus me-2"></i>Đăng ký miễn phí
+            </a>
+            <a asp-controller="Vehicle" asp-action="Index" class="btn btn-outline-dark btn-lg px-4">
+                Xem danh sách xe
+            </a>
+        </div>
+    </div>
+</section>

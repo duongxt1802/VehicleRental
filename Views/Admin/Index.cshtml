@@ -1,0 +1,174 @@
+@model VehicleRental.Models.DashboardViewModel
+@{
+    ViewData["Title"] = "Dashboard";
+    ViewData["ActiveMenu"] = "dashboard";
+    Layout = "_AdminLayout";
+}
+
+<!-- STAT WIDGETS -->
+<div class="row g-4 mb-4">
+    <div class="col-sm-6 col-xl-3">
+        <div class="stat-widget border-warning">
+            <div class="d-flex justify-content-between align-items-start">
+                <div>
+                    <div class="text-muted small mb-1">Tổng phương tiện</div>
+                    <div class="fw-bold fs-2">@Model.TotalVehicles</div>
+                    <div class="text-success small"><i class="fas fa-circle me-1"></i>@Model.AvailableVehicles sẵn sàng</div>
+                </div>
+                <i class="fas fa-car stat-icon text-warning"></i>
+            </div>
+        </div>
+    </div>
+    <div class="col-sm-6 col-xl-3">
+        <div class="stat-widget border-info">
+            <div class="d-flex justify-content-between align-items-start">
+                <div>
+                    <div class="text-muted small mb-1">Tổng đơn thuê</div>
+                    <div class="fw-bold fs-2">@Model.TotalBookings</div>
+                    <div class="text-warning small"><i class="fas fa-clock me-1"></i>@Model.PendingBookings chờ xử lý</div>
+                </div>
+                <i class="fas fa-calendar-check stat-icon text-info"></i>
+            </div>
+        </div>
+    </div>
+    <div class="col-sm-6 col-xl-3">
+        <div class="stat-widget border-success">
+            <div class="d-flex justify-content-between align-items-start">
+                <div>
+                    <div class="text-muted small mb-1">Doanh thu tháng</div>
+                    <div class="fw-bold fs-4">@Model.MonthlyRevenue.ToString("N0")đ</div>
+                    <div class="text-muted small">Tổng: @Model.TotalRevenue.ToString("N0")đ</div>
+                </div>
+                <i class="fas fa-dollar-sign stat-icon text-success"></i>
+            </div>
+        </div>
+    </div>
+    <div class="col-sm-6 col-xl-3">
+        <div class="stat-widget border-danger">
+            <div class="d-flex justify-content-between align-items-start">
+                <div>
+                    <div class="text-muted small mb-1">Khách hàng</div>
+                    <div class="fw-bold fs-2">@Model.TotalCustomers</div>
+                    <div class="text-info small"><i class="fas fa-car me-1"></i>@Model.ActiveBookings đang thuê</div>
+                </div>
+                <i class="fas fa-users stat-icon text-danger"></i>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- RECENT BOOKINGS -->
+<div class="bg-white rounded-xl shadow-soft p-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h5 class="fw-bold mb-0">Đơn thuê gần đây</h5>
+        <a asp-action="Bookings" class="btn btn-sm btn-outline-secondary">Xem tất cả</a>
+    </div>
+    <div class="table-responsive">
+        <table class="table table-custom">
+            <thead>
+                <tr>
+                    <th>#</th>
+                    <th>Khách hàng</th>
+                    <th>Phương tiện</th>
+                    <th>Thời gian</th>
+                    <th>Tổng tiền</th>
+                    <th>Trạng thái</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var b in Model.RecentBookings)
+                {
+                    <tr>
+                        <td><strong>#@b.BookingId</strong></td>
+                        <td>
+                            <div class="fw-semibold">@b.User?.FullName</div>
+                            <small class="text-muted">@b.User?.Email</small>
+                        </td>
+                        <td>
+                            <div class="fw-semibold">@b.Vehicle?.ModelName</div>
+                            <small class="text-muted">@b.Vehicle?.Brand?.BrandName</small>
+                        </td>
+                        <td>
+                            <div class="small">@b.StartDate.ToString("dd/MM") → @b.EndDate.ToString("dd/MM/yyyy")</div>
+                            <small class="text-muted">@b.TotalDays ngày</small>
+                        </td>
+                        <td class="fw-bold text-accent">@b.TotalAmount.ToString("N0")đ</td>
+                        <td><span class="badge bg-@b.StatusBadge">@b.StatusText</span></td>
+                        <td>
+                            <a asp-action="BookingDetails" asp-route-id="@b.BookingId"
+                               class="btn btn-sm btn-outline-secondary">Chi tiết</a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<div class="row g-4 mt-1">
+    <div class="col-lg-8">
+        <div class="bg-white rounded-xl shadow-soft p-4">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <h5 class="fw-bold mb-0">Biểu đồ doanh thu 6 tháng</h5>
+            </div>
+            <canvas id="revenueChart" height="120"></canvas>
+        </div>
+    </div>
+    <div class="col-lg-4">
+        <div class="bg-white rounded-xl shadow-soft p-4">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <h6 class="fw-bold mb-0">Giao dịch gần đây</h6>
+                <a asp-action="Transactions" class="btn btn-sm btn-outline-secondary">Xem tất cả</a>
+            </div>
+            @if (!Model.RecentTransactions.Any())
+            {
+                <div class="text-muted small">Chưa có giao dịch.</div>
+            }
+            else
+            {
+                @foreach (var t in Model.RecentTransactions)
+                {
+                    <div class="border rounded p-2 mb-2">
+                        <div class="d-flex justify-content-between">
+                            <strong>#@t.PaymentId</strong>
+                            <span class="badge bg-@(t.PaymentStatus == "Paid" ? "success" : "warning")">@t.PaymentStatus</span>
+                        </div>
+                        <div class="small text-muted">@t.Booking?.User?.FullName - Don #@t.BookingId</div>
+                        <div class="fw-semibold text-accent">@t.Amount.ToString("N0")đ</div>
+                    </div>
+                }
+            }
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+    const chartLabels = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(Model.RevenueChartLabels));
+    const chartValues = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(Model.RevenueChartValues));
+
+    const ctx = document.getElementById('revenueChart');
+    if (ctx) {
+        new Chart(ctx, {
+            type: 'line',
+            data: {
+                labels: chartLabels,
+                datasets: [{
+                    label: 'Doanh thu (VND)',
+                    data: chartValues,
+                    borderColor: '#f59f00',
+                    backgroundColor: 'rgba(245,159,0,0.15)',
+                    tension: 0.35,
+                    fill: true
+                }]
+            },
+            options: {
+                plugins: { legend: { display: false } },
+                scales: { y: { beginAtZero: true } }
+            }
+        });
+    }
+</script>
+}

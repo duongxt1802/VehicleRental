@@ -1,0 +1,142 @@
+@model VehicleRental.Models.PaymentCreateViewModel
+@{
+    ViewData["Title"] = "Thanh toán hóa đơn #" + Model.BookingId;
+}
+
+<div class="page-hero">
+    <div class="container">
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="/" class="text-warning">Trang chủ</a></li>
+                <li class="breadcrumb-item"><a asp-controller="Booking" asp-action="MyBookings" class="text-warning">Đơn thuê</a></li>
+                <li class="breadcrumb-item active text-white-50">Thanh toán</li>
+            </ol>
+        </nav>
+        <h1><i class="fas fa-credit-card me-3 text-warning"></i>Thanh toán đơn #@Model.BookingId</h1>
+    </div>
+</div>
+
+<div class="container py-5">
+    <div class="row g-4">
+        <div class="col-lg-7">
+            <div class="bg-white rounded-xl shadow-soft p-4">
+                <h5 class="fw-bold mb-3"><i class="fas fa-money-check-alt text-warning me-2"></i>Thông tin thanh toán</h5>
+                <div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
+
+                @if (Model.HasPaidPayment)
+                {
+                    <div class="alert alert-success">
+                        Đơn hàng đã được thanh toán trước đó.
+                    </div>
+                }
+                else
+                {
+                    <form asp-action="Create" method="post">
+                        @Html.AntiForgeryToken()
+                        <input asp-for="BookingId" type="hidden" />
+                        <div class="mb-3">
+                            <label asp-for="PaymentMethod" class="form-label fw-semibold">Phương thức thanh toán</label>
+                            <select asp-for="PaymentMethod" class="form-select" id="paymentMethodSelect">
+                                <option value="Cash">Tiền mặt</option>
+                                <option value="BankTransfer">Chuyển khoản QR code</option>
+                                <option value="Cards">Thanh toán bằng thẻ</option>
+                                
+                            </select>
+                            <span asp-validation-for="PaymentMethod" class="text-danger small"></span>
+                        </div>
+                        <div class="mb-3" id="transferContentGroup">
+                            <label asp-for="TransferContent" class="form-label fw-semibold">Nội dung chuyển khoản</label>
+                            <input asp-for="TransferContent" class="form-control" readonly />
+                        </div>
+                        <div id="cardPaymentGroup" class="border rounded p-3 mb-3" style="display:none;">
+                            <div class="small text-muted mb-2">Điền thông tin thẻ </div>
+                            <div class="row g-3">
+                                <div class="col-md-6">
+                                    <label asp-for="CardHolderName" class="form-label fw-semibold">Tên chủ thẻ</label>
+                                    <input asp-for="CardHolderName" class="form-control" placeholder="Nguyen Van A" />
+                                </div>
+                                <div class="col-md-6">
+                                    <label asp-for="CardNumber" class="form-label fw-semibold">Số thẻ</label>
+                                    <input asp-for="CardNumber" class="form-control" placeholder="4111 1111 1111 1111" />
+                                </div>
+                                <div class="col-md-6">
+                                    <label asp-for="ExpiryDate" class="form-label fw-semibold">Ngày hết hạn</label>
+                                    <input asp-for="ExpiryDate" class="form-control" placeholder="MM/YY" />
+                                </div>
+                                <div class="col-md-6">
+                                    <label asp-for="Cvv" class="form-label fw-semibold">CVV</label>
+                                    <input asp-for="Cvv" class="form-control" placeholder="123" />
+                                </div>
+                            </div>
+                        </div>
+                        <button type="submit" class="btn btn-accent w-100 fw-bold">
+                            <i class="fas fa-save me-2"></i>Lưu thông tin thanh toán
+                        </button>
+                    </form>
+                }
+            </div>
+
+            @if (!Model.HasPaidPayment)
+            {
+                <div class="bg-white rounded-xl shadow-soft p-4 mt-4">
+                    <h5 class="fw-bold mb-3"><i class="fas fa-qrcode text-warning me-2"></i>Xác nhận đã thanh toán</h5>
+                    @if (Model.PaymentMethod == "BankTransfer")
+                    {
+                        <div class="text-center">
+                            <img src="https://img.vietqr.io/image/970422-0363683170-compact2.png?amount=@Model.Amount&addInfo=@Uri.EscapeDataString(Model.TransferContent)&accountName=TRAN%20XUAN%20DUONG"
+                                 style="width:220px;" />
+                            <div class="small mt-2">Nội dung chuyển khoản: <strong>@Model.TransferContent</strong></div>
+                        </div>
+                    }
+                    <form asp-action="ConfirmPaid" method="post" class="mt-3">
+                        @Html.AntiForgeryToken()
+                        <input type="hidden" name="bookingId" value="@Model.BookingId" />
+                        <button class="btn btn-success w-100">Xác nhận thanh toán thành công</button>
+                    </form>
+                </div>
+            }
+        </div>
+
+        <div class="col-lg-5">
+            <div class="booking-summary">
+                <h5 class="fw-bold mb-4"><i class="fas fa-receipt me-2 text-warning"></i>Tóm tắt đơn hàng</h5>
+                <div class="price-row"><span>Mã đơn</span><span>#@Model.BookingId</span></div>
+                <div class="price-row"><span>Xe</span><span>@Model.VehicleName</span></div>
+                <div class="price-row"><span>Thời gian</span><span>@Model.StartDate.ToString("dd/MM/yyyy") - @Model.EndDate.ToString("dd/MM/yyyy")</span></div>
+                <div class="price-row"><span>Số ngày thuê</span><span>@Model.TotalDays ngày</span></div>
+                <div class="price-row total"><span>Tổng thanh toán</span><span>@Model.Amount.ToString("N0")đ</span></div>
+                <div class="mt-3">
+                    <span class="badge bg-@(Model.HasPaidPayment ? "success" : "warning")">
+                        @(Model.HasPaidPayment ? "Da thanh toan" : "Cho thanh toan")
+                    </span>
+                </div>
+                <div class="d-grid gap-2 mt-4">
+                    <a asp-controller="Booking" asp-action="Details" asp-route-id="@Model.BookingId" class="btn btn-outline-secondary">Xem chi tiết đơn</a>
+                    <a asp-controller="Booking" asp-action="MyBookings" class="btn btn-outline-light">Về danh sách đơn</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+<script>
+    (function () {
+        const select = document.getElementById("paymentMethodSelect");
+        const transferGroup = document.getElementById("transferContentGroup");
+        const cardGroup = document.getElementById("cardPaymentGroup");
+        if (!select || !transferGroup || !cardGroup) return;
+
+        function togglePaymentSections() {
+            const isBank = select.value === "BankTransfer";
+            const isCard = select.value === "Cards" ;
+            transferGroup.style.display = isBank ? "block" : "none";
+            cardGroup.style.display = isCard ? "block" : "none";
+        }
+
+        select.addEventListener("change", togglePaymentSections);
+        togglePaymentSections();
+    })();
+</script>
+}
+

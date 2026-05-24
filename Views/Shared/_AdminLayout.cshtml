@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - VietRental Admin</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700;800&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+
+</head>
+<body style="background:#f7f9fc;">
+<div class="d-flex" style="min-height:100vh;">
+    <!-- SIDEBAR -->
+    <div class="admin-sidebar" style="width:260px;min-width:260px;">
+        <div class="p-4 border-bottom border-secondary">
+            <h5 class="text-warning fw-bold mb-0"><i class="fas fa-car-side me-2"></i>VietRental</h5>
+            <small class="text-white-50">Quản trị hệ thống</small>
+        </div>
+        <div class="p-2 mt-2">
+            <small class="text-white-50 px-3 d-block mb-1 text-uppercase" style="font-size:.7rem;letter-spacing:1px;">Tổng quan</small>
+            <nav class="nav flex-column">
+                <a class="nav-link @(ViewData["ActiveMenu"]?.ToString() == "dashboard" ? "active" : "")"
+                   asp-controller="Admin" asp-action="Index">
+                    <i class="fas fa-chart-line me-2"></i>Dashboard
+                </a>
+            </nav>
+            <small class="text-white-50 px-3 d-block mt-3 mb-1 text-uppercase" style="font-size:.7rem;letter-spacing:1px;">Quản lý</small>
+            <nav class="nav flex-column">
+                <a class="nav-link @(ViewData["ActiveMenu"]?.ToString() == "vehicles" ? "active" : "")"
+                   asp-controller="Admin" asp-action="Vehicles">
+                    <i class="fas fa-car me-2"></i>Phương tiện
+                </a>
+                <a class="nav-link @(ViewData["ActiveMenu"]?.ToString() == "bookings" ? "active" : "")"
+                   asp-controller="Admin" asp-action="Bookings">
+                    <i class="fas fa-calendar-check me-2"></i>Đơn thuê
+                </a>
+                <a class="nav-link @(ViewData["ActiveMenu"]?.ToString() == "transactions" ? "active" : "")"
+                   asp-controller="Admin" asp-action="Transactions">
+                    <i class="fas fa-money-bill-wave me-2"></i>Giao dịch
+                </a>
+                <a class="nav-link @(ViewData["ActiveMenu"]?.ToString() == "customers" ? "active" : "")"
+                   asp-controller="Admin" asp-action="Customers">
+                    <i class="fas fa-users me-2"></i>Khách hàng
+                </a>
+                <a class="nav-link @(ViewData["ActiveMenu"]?.ToString() == "promotions" ? "active" : "")"
+                   asp-controller="Admin" asp-action="Promotions">
+                    <i class="fas fa-tag me-2"></i>Khuyến mãi
+                </a>
+                <a class="nav-link @(ViewData["ActiveMenu"]?.ToString() == "chat" ? "active" : "")"
+                   asp-controller="Chat" asp-action="AdminInbox">
+                    <i class="fas fa-comments me-2"></i>Chat khách hàng
+                </a>
+            </nav>
+            <hr class="border-secondary my-3">
+            <nav class="nav flex-column">
+                <a class="nav-link" asp-controller="Home" asp-action="Index">
+                    <i class="fas fa-globe me-2"></i>Xem trang web
+                </a>
+                <li class="nav-item">
+                    <form asp-controller="Account" asp-action="Logout" method="post">
+                        @Html.AntiForgeryToken()
+                        <button type="submit" class="nav-link text-danger w-100 text-start border-0 bg-transparent">
+                            <i class="fas fa-sign-out-alt me-2"></i>Đăng xuất
+                        </button>
+                    </form>
+                </li>
+            </nav>
+        </div>
+    </div>
+
+    <!-- MAIN -->
+    <div class="flex-fill" style="overflow-x:auto;">
+        <!-- TOP BAR -->
+        <div class="bg-white border-bottom px-4 py-3 d-flex justify-content-between align-items-center sticky-top" style="z-index:100;">
+            <h6 class="mb-0 fw-bold">@ViewData["Title"]</h6>
+            <div class="d-flex align-items-center gap-3">
+                <div class="text-muted small"><i class="fas fa-user me-1"></i>@User.Identity?.Name</div>
+            </div>
+        </div>
+
+        <div class="p-4">
+            @if (TempData["Success"] != null)
+            {
+                <div class="alert alert-success alert-dismissible fade show">
+                    <i class="fas fa-check-circle me-2"></i>@TempData["Success"]
+                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                </div>
+            }
+            @if (TempData["Error"] != null)
+            {
+                <div class="alert alert-danger alert-dismissible fade show">
+                    <i class="fas fa-exclamation-circle me-2"></i>@TempData["Error"]
+                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                </div>
+            }
+            @RenderBody()
+        </div>
+    </div>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-validate/1.19.5/jquery.validate.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-validation-unobtrusive/3.2.12/jquery.validate.unobtrusive.min.js"></script>
+@await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

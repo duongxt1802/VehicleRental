@@ -1,0 +1,66 @@
+﻿@model VehicleRental.Models.ChatConversationViewModel
+@{
+    ViewData["Title"] = "Chat khách hàng";
+    ViewData["ActiveMenu"] = "chat";
+    Layout = "_AdminLayout";
+}
+
+<div class="row g-4">
+    <div class="col-lg-4">
+        <div class="bg-white rounded-xl shadow-soft p-3">
+            <h6 class="fw-bold mb-3">Khách hàng</h6>
+            @if (!Model.Customers.Any())
+            {
+                <div class="text-muted">Chưa có khách hàng nào.</div>
+            }
+            else
+            {
+                @foreach (var c in Model.Customers)
+                {
+                    <a asp-action="AdminInbox" asp-route-customerId="@c.UserId"
+                       class="d-block text-decoration-none border rounded p-2 mb-2 @(Model.SelectedUserId == c.UserId ? "border-warning bg-light" : "border-light")">
+                        <div class="fw-semibold text-dark">@c.FullName</div>
+                        <small class="text-muted">@c.Email</small>
+                    </a>
+                }
+            }
+        </div>
+    </div>
+    <div class="col-lg-8">
+        <div class="bg-white rounded-xl shadow-soft p-4">
+            <h5 class="fw-bold mb-3">Hoi thoai: @Model.SelectedUserName</h5>
+            <div style="max-height:420px;overflow:auto;" class="mb-3 border rounded p-3">
+                @if (!Model.Messages.Any())
+                {
+                    <div class="text-muted text-center py-4">Chưa có tin nhắn nào.</div>
+                }
+                else
+                {
+                    @foreach (var m in Model.Messages)
+                    {
+                        var mine = m.SenderUserId == Model.CurrentUserId;
+                        <div class="d-flex mb-2 @(mine ? "justify-content-end" : "justify-content-start")">
+                            <div class="p-2 rounded-3 @(mine ? "bg-warning-subtle" : "bg-light")" style="max-width:75%;">
+                                <div class="small">@m.Content</div>
+                                <div class="text-muted" style="font-size:.75rem;">@m.SentAt.ToString("dd/MM HH:mm")</div>
+                            </div>
+                        </div>
+                    }
+                }
+            </div>
+
+            @if (Model.SelectedUserId.HasValue)
+            {
+                <form asp-action="Send" method="post">
+                    @Html.AntiForgeryToken()
+                    <input type="hidden" name="receiverUserId" value="@Model.SelectedUserId" />
+                    <input type="hidden" name="adminView" value="true" />
+                    <div class="input-group">
+                        <input name="content" class="form-control" placeholder="Nhập nội dung phản hồi..." />
+                        <button class="btn btn-accent">Gui</button>
+                    </div>
+                </form>
+            }
+        </div>
+    </div>
+</div>

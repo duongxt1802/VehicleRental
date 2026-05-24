@@ -1,0 +1,882 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\Users\\duong\\baitaplaptrinhmobile\\VietRental_ASP_NET_MVC\\VehicleRental\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{87D00DED-B87B-4D5A-B0A4-1B5170D96A73}|VehicleRental.csproj|c:\\users\\duong\\baitaplaptrinhmobile\\vietrental_asp_net_mvc\\vehiclerental\\views\\vehicle\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{87D00DED-B87B-4D5A-B0A4-1B5170D96A73}|VehicleRental.csproj|solutionrelative:views\\vehicle\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{87D00DED-B87B-4D5A-B0A4-1B5170D96A73}|VehicleRental.csproj|c:\\users\\duong\\baitaplaptrinhmobile\\vietrental_asp_net_mvc\\vehiclerental\\views\\vehicle\\details.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{87D00DED-B87B-4D5A-B0A4-1B5170D96A73}|VehicleRental.csproj|solutionrelative:views\\vehicle\\details.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{87D00DED-B87B-4D5A-B0A4-1B5170D96A73}|VehicleRental.csproj|c:\\users\\duong\\baitaplaptrinhmobile\\vietrental_asp_net_mvc\\vehiclerental\\views\\shared\\_layout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{87D00DED-B87B-4D5A-B0A4-1B5170D96A73}|VehicleRental.csproj|solutionrelative:views\\shared\\_layout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{87D00DED-B87B-4D5A-B0A4-1B5170D96A73}|VehicleRental.csproj|c:\\users\\duong\\baitaplaptrinhmobile\\vietrental_asp_net_mvc\\vehiclerental\\views\\shared\\_adminlayout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{87D00DED-B87B-4D5A-B0A4-1B5170D96A73}|VehicleRental.csproj|solutionrelative:views\\shared\\_adminlayout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{87D00DED-B87B-4D5A-B0A4-1B5170D96A73}|VehicleRental.csproj|c:\\users\\duong\\baitaplaptrinhmobile\\vietrental_asp_net_mvc\\vehiclerental\\views\\account\\register.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{87D00DED-B87B-4D5A-B0A4-1B5170D96A73}|VehicleRental.csproj|solutionrelative:views\\account\\register.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{87D00DED-B87B-4D5A-B0A4-1B5170D96A73}|VehicleRental.csproj|c:\\users\\duong\\baitaplaptrinhmobile\\vietrental_asp_net_mvc\\vehiclerental\\views\\account\\login.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{87D00DED-B87B-4D5A-B0A4-1B5170D96A73}|VehicleRental.csproj|solutionrelative:views\\account\\login.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{87D00DED-B87B-4D5A-B0A4-1B5170D96A73}|VehicleRental.csproj|c:\\users\\duong\\baitaplaptrinhmobile\\vietrental_asp_net_mvc\\vehiclerental\\views\\account\\accessdenied.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{87D00DED-B87B-4D5A-B0A4-1B5170D96A73}|VehicleRental.csproj|solutionrelative:views\\account\\accessdenied.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{87D00DED-B87B-4D5A-B0A4-1B5170D96A73}|VehicleRental.csproj|c:\\users\\duong\\baitaplaptrinhmobile\\vietrental_asp_net_mvc\\vehiclerental\\controllers\\admincontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{87D00DED-B87B-4D5A-B0A4-1B5170D96A73}|VehicleRental.csproj|solutionrelative:controllers\\admincontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{87D00DED-B87B-4D5A-B0A4-1B5170D96A73}|VehicleRental.csproj|c:\\users\\duong\\baitaplaptrinhmobile\\vietrental_asp_net_mvc\\vehiclerental\\controllers\\accountcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{87D00DED-B87B-4D5A-B0A4-1B5170D96A73}|VehicleRental.csproj|solutionrelative:controllers\\accountcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{87D00DED-B87B-4D5A-B0A4-1B5170D96A73}|VehicleRental.csproj|c:\\users\\duong\\baitaplaptrinhmobile\\vietrental_asp_net_mvc\\vehiclerental\\scripts\\readme.md||{EFC0BB08-EA7D-40C6-A696-C870411A895B}",
+      "RelativeMoniker": "D:0:0:{87D00DED-B87B-4D5A-B0A4-1B5170D96A73}|VehicleRental.csproj|solutionrelative:scripts\\readme.md||{EFC0BB08-EA7D-40C6-A696-C870411A895B}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{87D00DED-B87B-4D5A-B0A4-1B5170D96A73}|VehicleRental.csproj|c:\\users\\duong\\baitaplaptrinhmobile\\vietrental_asp_net_mvc\\vehiclerental\\views\\admin\\vehiclecreate.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{87D00DED-B87B-4D5A-B0A4-1B5170D96A73}|VehicleRental.csproj|solutionrelative:views\\admin\\vehiclecreate.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{87D00DED-B87B-4D5A-B0A4-1B5170D96A73}|VehicleRental.csproj|c:\\users\\duong\\baitaplaptrinhmobile\\vietrental_asp_net_mvc\\vehiclerental\\views\\admin\\vehicleedit.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{87D00DED-B87B-4D5A-B0A4-1B5170D96A73}|VehicleRental.csproj|solutionrelative:views\\admin\\vehicleedit.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{87D00DED-B87B-4D5A-B0A4-1B5170D96A73}|VehicleRental.csproj|c:\\users\\duong\\baitaplaptrinhmobile\\vietrental_asp_net_mvc\\vehiclerental\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{87D00DED-B87B-4D5A-B0A4-1B5170D96A73}|VehicleRental.csproj|solutionrelative:program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{87D00DED-B87B-4D5A-B0A4-1B5170D96A73}|VehicleRental.csproj|c:\\users\\duong\\baitaplaptrinhmobile\\vietrental_asp_net_mvc\\vehiclerental\\controllers\\vehiclecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{87D00DED-B87B-4D5A-B0A4-1B5170D96A73}|VehicleRental.csproj|solutionrelative:controllers\\vehiclecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{87D00DED-B87B-4D5A-B0A4-1B5170D96A73}|VehicleRental.csproj|c:\\users\\duong\\baitaplaptrinhmobile\\vietrental_asp_net_mvc\\vehiclerental\\models\\entities.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{87D00DED-B87B-4D5A-B0A4-1B5170D96A73}|VehicleRental.csproj|solutionrelative:models\\entities.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{87D00DED-B87B-4D5A-B0A4-1B5170D96A73}|VehicleRental.csproj|c:\\users\\duong\\baitaplaptrinhmobile\\vietrental_asp_net_mvc\\vehiclerental\\views\\admin\\vehicles.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{87D00DED-B87B-4D5A-B0A4-1B5170D96A73}|VehicleRental.csproj|solutionrelative:views\\admin\\vehicles.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{87D00DED-B87B-4D5A-B0A4-1B5170D96A73}|VehicleRental.csproj|c:\\users\\duong\\baitaplaptrinhmobile\\vietrental_asp_net_mvc\\vehiclerental\\controllers\\bookingcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{87D00DED-B87B-4D5A-B0A4-1B5170D96A73}|VehicleRental.csproj|solutionrelative:controllers\\bookingcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{87D00DED-B87B-4D5A-B0A4-1B5170D96A73}|VehicleRental.csproj|c:\\users\\duong\\baitaplaptrinhmobile\\vietrental_asp_net_mvc\\vehiclerental\\views\\shared\\error.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{87D00DED-B87B-4D5A-B0A4-1B5170D96A73}|VehicleRental.csproj|solutionrelative:views\\shared\\error.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{87D00DED-B87B-4D5A-B0A4-1B5170D96A73}|VehicleRental.csproj|c:\\users\\duong\\baitaplaptrinhmobile\\vietrental_asp_net_mvc\\vehiclerental\\views\\admin\\promotions.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{87D00DED-B87B-4D5A-B0A4-1B5170D96A73}|VehicleRental.csproj|solutionrelative:views\\admin\\promotions.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{87D00DED-B87B-4D5A-B0A4-1B5170D96A73}|VehicleRental.csproj|c:\\users\\duong\\baitaplaptrinhmobile\\vietrental_asp_net_mvc\\vehiclerental\\views\\payment\\history.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{87D00DED-B87B-4D5A-B0A4-1B5170D96A73}|VehicleRental.csproj|solutionrelative:views\\payment\\history.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{87D00DED-B87B-4D5A-B0A4-1B5170D96A73}|VehicleRental.csproj|c:\\users\\duong\\baitaplaptrinhmobile\\vietrental_asp_net_mvc\\vehiclerental\\views\\chat\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{87D00DED-B87B-4D5A-B0A4-1B5170D96A73}|VehicleRental.csproj|solutionrelative:views\\chat\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{87D00DED-B87B-4D5A-B0A4-1B5170D96A73}|VehicleRental.csproj|c:\\users\\duong\\baitaplaptrinhmobile\\vietrental_asp_net_mvc\\vehiclerental\\views\\chat\\admininbox.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{87D00DED-B87B-4D5A-B0A4-1B5170D96A73}|VehicleRental.csproj|solutionrelative:views\\chat\\admininbox.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{87D00DED-B87B-4D5A-B0A4-1B5170D96A73}|VehicleRental.csproj|c:\\users\\duong\\baitaplaptrinhmobile\\vietrental_asp_net_mvc\\vehiclerental\\views\\payment\\create.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{87D00DED-B87B-4D5A-B0A4-1B5170D96A73}|VehicleRental.csproj|solutionrelative:views\\payment\\create.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{87D00DED-B87B-4D5A-B0A4-1B5170D96A73}|VehicleRental.csproj|c:\\users\\duong\\baitaplaptrinhmobile\\vietrental_asp_net_mvc\\vehiclerental\\models\\viewmodels.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{87D00DED-B87B-4D5A-B0A4-1B5170D96A73}|VehicleRental.csproj|solutionrelative:models\\viewmodels.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{87D00DED-B87B-4D5A-B0A4-1B5170D96A73}|VehicleRental.csproj|c:\\users\\duong\\baitaplaptrinhmobile\\vietrental_asp_net_mvc\\vehiclerental\\scripts\\createdatabase.sql||{CC5D8DF0-88F4-4BB2-9DBB-B48CEE65C30A}",
+      "RelativeMoniker": "D:0:0:{87D00DED-B87B-4D5A-B0A4-1B5170D96A73}|VehicleRental.csproj|solutionrelative:scripts\\createdatabase.sql||{CC5D8DF0-88F4-4BB2-9DBB-B48CEE65C30A}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{87D00DED-B87B-4D5A-B0A4-1B5170D96A73}|VehicleRental.csproj|c:\\users\\duong\\baitaplaptrinhmobile\\vietrental_asp_net_mvc\\vehiclerental\\views\\_viewimports.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{87D00DED-B87B-4D5A-B0A4-1B5170D96A73}|VehicleRental.csproj|solutionrelative:views\\_viewimports.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{87D00DED-B87B-4D5A-B0A4-1B5170D96A73}|VehicleRental.csproj|c:\\users\\duong\\baitaplaptrinhmobile\\vietrental_asp_net_mvc\\vehiclerental\\views\\home\\privacy.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{87D00DED-B87B-4D5A-B0A4-1B5170D96A73}|VehicleRental.csproj|solutionrelative:views\\home\\privacy.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{87D00DED-B87B-4D5A-B0A4-1B5170D96A73}|VehicleRental.csproj|c:\\users\\duong\\baitaplaptrinhmobile\\vietrental_asp_net_mvc\\vehiclerental\\views\\home\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{87D00DED-B87B-4D5A-B0A4-1B5170D96A73}|VehicleRental.csproj|solutionrelative:views\\home\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{87D00DED-B87B-4D5A-B0A4-1B5170D96A73}|VehicleRental.csproj|c:\\users\\duong\\baitaplaptrinhmobile\\vietrental_asp_net_mvc\\vehiclerental\\views\\home\\contact.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{87D00DED-B87B-4D5A-B0A4-1B5170D96A73}|VehicleRental.csproj|solutionrelative:views\\home\\contact.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{87D00DED-B87B-4D5A-B0A4-1B5170D96A73}|VehicleRental.csproj|c:\\users\\duong\\baitaplaptrinhmobile\\vietrental_asp_net_mvc\\vehiclerental\\views\\home\\about.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{87D00DED-B87B-4D5A-B0A4-1B5170D96A73}|VehicleRental.csproj|solutionrelative:views\\home\\about.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{87D00DED-B87B-4D5A-B0A4-1B5170D96A73}|VehicleRental.csproj|c:\\users\\duong\\baitaplaptrinhmobile\\vietrental_asp_net_mvc\\vehiclerental\\views\\booking\\mybookings.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{87D00DED-B87B-4D5A-B0A4-1B5170D96A73}|VehicleRental.csproj|solutionrelative:views\\booking\\mybookings.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{87D00DED-B87B-4D5A-B0A4-1B5170D96A73}|VehicleRental.csproj|c:\\users\\duong\\baitaplaptrinhmobile\\vietrental_asp_net_mvc\\vehiclerental\\views\\booking\\details.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{87D00DED-B87B-4D5A-B0A4-1B5170D96A73}|VehicleRental.csproj|solutionrelative:views\\booking\\details.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{87D00DED-B87B-4D5A-B0A4-1B5170D96A73}|VehicleRental.csproj|c:\\users\\duong\\baitaplaptrinhmobile\\vietrental_asp_net_mvc\\vehiclerental\\views\\booking\\create.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{87D00DED-B87B-4D5A-B0A4-1B5170D96A73}|VehicleRental.csproj|solutionrelative:views\\booking\\create.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{87D00DED-B87B-4D5A-B0A4-1B5170D96A73}|VehicleRental.csproj|c:\\users\\duong\\baitaplaptrinhmobile\\vietrental_asp_net_mvc\\vehiclerental\\views\\admin\\transactions.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{87D00DED-B87B-4D5A-B0A4-1B5170D96A73}|VehicleRental.csproj|solutionrelative:views\\admin\\transactions.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{87D00DED-B87B-4D5A-B0A4-1B5170D96A73}|VehicleRental.csproj|c:\\users\\duong\\baitaplaptrinhmobile\\vietrental_asp_net_mvc\\vehiclerental\\views\\admin\\promotionedit.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{87D00DED-B87B-4D5A-B0A4-1B5170D96A73}|VehicleRental.csproj|solutionrelative:views\\admin\\promotionedit.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{87D00DED-B87B-4D5A-B0A4-1B5170D96A73}|VehicleRental.csproj|c:\\users\\duong\\baitaplaptrinhmobile\\vietrental_asp_net_mvc\\vehiclerental\\views\\admin\\promotioncreate.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{87D00DED-B87B-4D5A-B0A4-1B5170D96A73}|VehicleRental.csproj|solutionrelative:views\\admin\\promotioncreate.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{87D00DED-B87B-4D5A-B0A4-1B5170D96A73}|VehicleRental.csproj|c:\\users\\duong\\baitaplaptrinhmobile\\vietrental_asp_net_mvc\\vehiclerental\\views\\admin\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{87D00DED-B87B-4D5A-B0A4-1B5170D96A73}|VehicleRental.csproj|solutionrelative:views\\admin\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{87D00DED-B87B-4D5A-B0A4-1B5170D96A73}|VehicleRental.csproj|c:\\users\\duong\\baitaplaptrinhmobile\\vietrental_asp_net_mvc\\vehiclerental\\views\\admin\\customers.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{87D00DED-B87B-4D5A-B0A4-1B5170D96A73}|VehicleRental.csproj|solutionrelative:views\\admin\\customers.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{87D00DED-B87B-4D5A-B0A4-1B5170D96A73}|VehicleRental.csproj|c:\\users\\duong\\baitaplaptrinhmobile\\vietrental_asp_net_mvc\\vehiclerental\\views\\admin\\bookings.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{87D00DED-B87B-4D5A-B0A4-1B5170D96A73}|VehicleRental.csproj|solutionrelative:views\\admin\\bookings.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{87D00DED-B87B-4D5A-B0A4-1B5170D96A73}|VehicleRental.csproj|c:\\users\\duong\\baitaplaptrinhmobile\\vietrental_asp_net_mvc\\vehiclerental\\views\\admin\\bookingdetails.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{87D00DED-B87B-4D5A-B0A4-1B5170D96A73}|VehicleRental.csproj|solutionrelative:views\\admin\\bookingdetails.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{87D00DED-B87B-4D5A-B0A4-1B5170D96A73}|VehicleRental.csproj|c:\\users\\duong\\baitaplaptrinhmobile\\vietrental_asp_net_mvc\\vehiclerental\\views\\account\\resetpassword.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{87D00DED-B87B-4D5A-B0A4-1B5170D96A73}|VehicleRental.csproj|solutionrelative:views\\account\\resetpassword.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{87D00DED-B87B-4D5A-B0A4-1B5170D96A73}|VehicleRental.csproj|c:\\users\\duong\\baitaplaptrinhmobile\\vietrental_asp_net_mvc\\vehiclerental\\migrations\\appdbcontextmodelsnapshot.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{87D00DED-B87B-4D5A-B0A4-1B5170D96A73}|VehicleRental.csproj|solutionrelative:migrations\\appdbcontextmodelsnapshot.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{87D00DED-B87B-4D5A-B0A4-1B5170D96A73}|VehicleRental.csproj|c:\\users\\duong\\baitaplaptrinhmobile\\vietrental_asp_net_mvc\\vehiclerental\\migrations\\20260410094010_initialcreate.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{87D00DED-B87B-4D5A-B0A4-1B5170D96A73}|VehicleRental.csproj|solutionrelative:migrations\\20260410094010_initialcreate.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{87D00DED-B87B-4D5A-B0A4-1B5170D96A73}|VehicleRental.csproj|c:\\users\\duong\\baitaplaptrinhmobile\\vietrental_asp_net_mvc\\vehiclerental\\data\\appdbcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{87D00DED-B87B-4D5A-B0A4-1B5170D96A73}|VehicleRental.csproj|solutionrelative:data\\appdbcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{87D00DED-B87B-4D5A-B0A4-1B5170D96A73}|VehicleRental.csproj|c:\\users\\duong\\baitaplaptrinhmobile\\vietrental_asp_net_mvc\\vehiclerental\\controllers\\paymentcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{87D00DED-B87B-4D5A-B0A4-1B5170D96A73}|VehicleRental.csproj|solutionrelative:controllers\\paymentcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{87D00DED-B87B-4D5A-B0A4-1B5170D96A73}|VehicleRental.csproj|c:\\users\\duong\\baitaplaptrinhmobile\\vietrental_asp_net_mvc\\vehiclerental\\controllers\\homecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{87D00DED-B87B-4D5A-B0A4-1B5170D96A73}|VehicleRental.csproj|solutionrelative:controllers\\homecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{87D00DED-B87B-4D5A-B0A4-1B5170D96A73}|VehicleRental.csproj|c:\\users\\duong\\baitaplaptrinhmobile\\vietrental_asp_net_mvc\\vehiclerental\\controllers\\chatcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{87D00DED-B87B-4D5A-B0A4-1B5170D96A73}|VehicleRental.csproj|solutionrelative:controllers\\chatcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{87D00DED-B87B-4D5A-B0A4-1B5170D96A73}|VehicleRental.csproj|c:\\users\\duong\\baitaplaptrinhmobile\\vietrental_asp_net_mvc\\vehiclerental\\appsettings.development.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
+      "RelativeMoniker": "D:0:0:{87D00DED-B87B-4D5A-B0A4-1B5170D96A73}|VehicleRental.csproj|solutionrelative:appsettings.development.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{87D00DED-B87B-4D5A-B0A4-1B5170D96A73}|VehicleRental.csproj|c:\\users\\duong\\baitaplaptrinhmobile\\vietrental_asp_net_mvc\\vehiclerental\\properties\\launchsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
+      "RelativeMoniker": "D:0:0:{87D00DED-B87B-4D5A-B0A4-1B5170D96A73}|VehicleRental.csproj|solutionrelative:properties\\launchsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{87D00DED-B87B-4D5A-B0A4-1B5170D96A73}|VehicleRental.csproj|c:\\users\\duong\\baitaplaptrinhmobile\\vietrental_asp_net_mvc\\vehiclerental\\views\\_viewstart.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{87D00DED-B87B-4D5A-B0A4-1B5170D96A73}|VehicleRental.csproj|solutionrelative:views\\_viewstart.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{87D00DED-B87B-4D5A-B0A4-1B5170D96A73}|VehicleRental.csproj|c:\\users\\duong\\baitaplaptrinhmobile\\vietrental_asp_net_mvc\\vehiclerental\\wwwroot\\css\\site.css||{A5401142-F49D-43DB-90B1-F57BA349E55C}",
+      "RelativeMoniker": "D:0:0:{87D00DED-B87B-4D5A-B0A4-1B5170D96A73}|VehicleRental.csproj|solutionrelative:wwwroot\\css\\site.css||{A5401142-F49D-43DB-90B1-F57BA349E55C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{87D00DED-B87B-4D5A-B0A4-1B5170D96A73}|VehicleRental.csproj|c:\\users\\duong\\baitaplaptrinhmobile\\vietrental_asp_net_mvc\\vehiclerental\\wwwroot\\js\\site.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}",
+      "RelativeMoniker": "D:0:0:{87D00DED-B87B-4D5A-B0A4-1B5170D96A73}|VehicleRental.csproj|solutionrelative:wwwroot\\js\\site.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{87D00DED-B87B-4D5A-B0A4-1B5170D96A73}|VehicleRental.csproj|c:\\users\\duong\\baitaplaptrinhmobile\\vietrental_asp_net_mvc\\vehiclerental\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
+      "RelativeMoniker": "D:0:0:{87D00DED-B87B-4D5A-B0A4-1B5170D96A73}|VehicleRental.csproj|solutionrelative:appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 100,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 2,
+          "Children": [
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{eefa5220-e298-11d0-8f78-00a0c9110057}"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 9,
+              "Title": "README.md",
+              "DocumentMoniker": "C:\\Users\\duong\\baitaplaptrinhmobile\\VietRental_ASP_NET_MVC\\VehicleRental\\Scripts\\README.md",
+              "RelativeDocumentMoniker": "Scripts\\README.md",
+              "ToolTip": "C:\\Users\\duong\\baitaplaptrinhmobile\\VietRental_ASP_NET_MVC\\VehicleRental\\Scripts\\README.md",
+              "RelativeToolTip": "Scripts\\README.md",
+              "ViewState": "AgIAAFoAAAAAAAAAAAAwwIcAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001818|",
+              "WhenOpened": "2026-05-03T09:25:38.942Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "C:\\Users\\duong\\baitaplaptrinhmobile\\VietRental_ASP_NET_MVC\\VehicleRental\\Views\\Vehicle\\Index.cshtml",
+              "RelativeDocumentMoniker": "Views\\Vehicle\\Index.cshtml",
+              "ToolTip": "C:\\Users\\duong\\baitaplaptrinhmobile\\VietRental_ASP_NET_MVC\\VehicleRental\\Views\\Vehicle\\Index.cshtml",
+              "RelativeToolTip": "Views\\Vehicle\\Index.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAMoAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-04-29T14:14:29.525Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 11,
+              "Title": "VehicleEdit.cshtml",
+              "DocumentMoniker": "C:\\Users\\duong\\baitaplaptrinhmobile\\VietRental_ASP_NET_MVC\\VehicleRental\\Views\\Admin\\VehicleEdit.cshtml",
+              "RelativeDocumentMoniker": "Views\\Admin\\VehicleEdit.cshtml",
+              "ToolTip": "C:\\Users\\duong\\baitaplaptrinhmobile\\VietRental_ASP_NET_MVC\\VehicleRental\\Views\\Admin\\VehicleEdit.cshtml",
+              "RelativeToolTip": "Views\\Admin\\VehicleEdit.cshtml",
+              "ViewState": "AgIAACYAAAAAAAAAAADgvx4AAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-04-29T14:12:31.68Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 10,
+              "Title": "VehicleCreate.cshtml",
+              "DocumentMoniker": "C:\\Users\\duong\\baitaplaptrinhmobile\\VietRental_ASP_NET_MVC\\VehicleRental\\Views\\Admin\\VehicleCreate.cshtml",
+              "RelativeDocumentMoniker": "Views\\Admin\\VehicleCreate.cshtml",
+              "ToolTip": "C:\\Users\\duong\\baitaplaptrinhmobile\\VietRental_ASP_NET_MVC\\VehicleRental\\Views\\Admin\\VehicleCreate.cshtml",
+              "RelativeToolTip": "Views\\Admin\\VehicleCreate.cshtml",
+              "ViewState": "AgIAAAQAAAAAAAAAAAAAwCYAAABcAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-04-29T14:12:22.781Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 33,
+              "Title": "Transactions.cshtml",
+              "DocumentMoniker": "C:\\Users\\duong\\baitaplaptrinhmobile\\VietRental_ASP_NET_MVC\\VehicleRental\\Views\\Admin\\Transactions.cshtml",
+              "RelativeDocumentMoniker": "Views\\Admin\\Transactions.cshtml",
+              "ToolTip": "C:\\Users\\duong\\baitaplaptrinhmobile\\VietRental_ASP_NET_MVC\\VehicleRental\\Views\\Admin\\Transactions.cshtml",
+              "RelativeToolTip": "Views\\Admin\\Transactions.cshtml",
+              "ViewState": "AgIAADUAAAAAAAAAAAAuwEYAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-04-29T14:12:16.726Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 34,
+              "Title": "PromotionEdit.cshtml",
+              "DocumentMoniker": "C:\\Users\\duong\\baitaplaptrinhmobile\\VietRental_ASP_NET_MVC\\VehicleRental\\Views\\Admin\\PromotionEdit.cshtml",
+              "RelativeDocumentMoniker": "Views\\Admin\\PromotionEdit.cshtml",
+              "ToolTip": "C:\\Users\\duong\\baitaplaptrinhmobile\\VietRental_ASP_NET_MVC\\VehicleRental\\Views\\Admin\\PromotionEdit.cshtml",
+              "RelativeToolTip": "Views\\Admin\\PromotionEdit.cshtml",
+              "ViewState": "AgIAAEEAAAAAAAAAAAAuwFIAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-04-29T14:12:00.589Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 35,
+              "Title": "PromotionCreate.cshtml",
+              "DocumentMoniker": "C:\\Users\\duong\\baitaplaptrinhmobile\\VietRental_ASP_NET_MVC\\VehicleRental\\Views\\Admin\\PromotionCreate.cshtml",
+              "RelativeDocumentMoniker": "Views\\Admin\\PromotionCreate.cshtml",
+              "ToolTip": "C:\\Users\\duong\\baitaplaptrinhmobile\\VietRental_ASP_NET_MVC\\VehicleRental\\Views\\Admin\\PromotionCreate.cshtml",
+              "RelativeToolTip": "Views\\Admin\\PromotionCreate.cshtml",
+              "ViewState": "AgIAADwAAAAAAAAAAAAuwE0AAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-04-29T14:11:53.878Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 21,
+              "Title": "AdminInbox.cshtml",
+              "DocumentMoniker": "C:\\Users\\duong\\baitaplaptrinhmobile\\VietRental_ASP_NET_MVC\\VehicleRental\\Views\\Chat\\AdminInbox.cshtml",
+              "RelativeDocumentMoniker": "Views\\Chat\\AdminInbox.cshtml",
+              "ToolTip": "C:\\Users\\duong\\baitaplaptrinhmobile\\VietRental_ASP_NET_MVC\\VehicleRental\\Views\\Chat\\AdminInbox.cshtml",
+              "RelativeToolTip": "Views\\Chat\\AdminInbox.cshtml",
+              "ViewState": "AgIAACcAAAAAAAAAAAAcwEIAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-04-19T10:08:05.663Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 20,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "C:\\Users\\duong\\baitaplaptrinhmobile\\VietRental_ASP_NET_MVC\\VehicleRental\\Views\\Chat\\Index.cshtml",
+              "RelativeDocumentMoniker": "Views\\Chat\\Index.cshtml",
+              "ToolTip": "C:\\Users\\duong\\baitaplaptrinhmobile\\VietRental_ASP_NET_MVC\\VehicleRental\\Views\\Chat\\Index.cshtml",
+              "RelativeToolTip": "Views\\Chat\\Index.cshtml",
+              "ViewState": "AgIAABUAAAAAAAAAAAAcwDAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-04-19T10:06:02.874Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 46,
+              "Title": "ChatController.cs",
+              "DocumentMoniker": "C:\\Users\\duong\\baitaplaptrinhmobile\\VietRental_ASP_NET_MVC\\VehicleRental\\Controllers\\ChatController.cs",
+              "RelativeDocumentMoniker": "Controllers\\ChatController.cs",
+              "ToolTip": "C:\\Users\\duong\\baitaplaptrinhmobile\\VietRental_ASP_NET_MVC\\VehicleRental\\Controllers\\ChatController.cs",
+              "RelativeToolTip": "Controllers\\ChatController.cs",
+              "ViewState": "AgIAAIYAAAAAAAAAAAAQwJYAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-04-19T09:57:20.728Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 47,
+              "Title": "appsettings.Development.json",
+              "DocumentMoniker": "C:\\Users\\duong\\baitaplaptrinhmobile\\VietRental_ASP_NET_MVC\\VehicleRental\\appsettings.Development.json",
+              "RelativeDocumentMoniker": "appsettings.Development.json",
+              "ToolTip": "C:\\Users\\duong\\baitaplaptrinhmobile\\VietRental_ASP_NET_MVC\\VehicleRental\\appsettings.Development.json",
+              "RelativeToolTip": "appsettings.Development.json",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAwAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
+              "WhenOpened": "2026-04-19T09:56:26.829Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 24,
+              "Title": "CreateDatabase.sql",
+              "DocumentMoniker": "C:\\Users\\duong\\baitaplaptrinhmobile\\VietRental_ASP_NET_MVC\\VehicleRental\\Scripts\\CreateDatabase.sql",
+              "RelativeDocumentMoniker": "Scripts\\CreateDatabase.sql",
+              "ToolTip": "C:\\Users\\duong\\baitaplaptrinhmobile\\VietRental_ASP_NET_MVC\\VehicleRental\\Scripts\\CreateDatabase.sql",
+              "RelativeToolTip": "Scripts\\CreateDatabase.sql",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000826|",
+              "WhenOpened": "2026-04-19T08:31:29.963Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "Details.cshtml",
+              "DocumentMoniker": "C:\\Users\\duong\\baitaplaptrinhmobile\\VietRental_ASP_NET_MVC\\VehicleRental\\Views\\Vehicle\\Details.cshtml",
+              "RelativeDocumentMoniker": "Views\\Vehicle\\Details.cshtml",
+              "ToolTip": "C:\\Users\\duong\\baitaplaptrinhmobile\\VietRental_ASP_NET_MVC\\VehicleRental\\Views\\Vehicle\\Details.cshtml",
+              "RelativeToolTip": "Views\\Vehicle\\Details.cshtml",
+              "ViewState": "AgIAABQBAAAAAAAAAAAkwEYBAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-04-18T18:50:27.291Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 15,
+              "Title": "Vehicles.cshtml",
+              "DocumentMoniker": "C:\\Users\\duong\\baitaplaptrinhmobile\\VietRental_ASP_NET_MVC\\VehicleRental\\Views\\Admin\\Vehicles.cshtml",
+              "RelativeDocumentMoniker": "Views\\Admin\\Vehicles.cshtml",
+              "ToolTip": "C:\\Users\\duong\\baitaplaptrinhmobile\\VietRental_ASP_NET_MVC\\VehicleRental\\Views\\Admin\\Vehicles.cshtml",
+              "RelativeToolTip": "Views\\Admin\\Vehicles.cshtml",
+              "ViewState": "AgIAAD8AAAAAAAAAAAAcwFYAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-04-18T18:50:08.196Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 40,
+              "Title": "ResetPassword.cshtml",
+              "DocumentMoniker": "C:\\Users\\duong\\baitaplaptrinhmobile\\VietRental_ASP_NET_MVC\\VehicleRental\\Views\\Account\\ResetPassword.cshtml",
+              "RelativeDocumentMoniker": "Views\\Account\\ResetPassword.cshtml",
+              "ToolTip": "C:\\Users\\duong\\baitaplaptrinhmobile\\VietRental_ASP_NET_MVC\\VehicleRental\\Views\\Account\\ResetPassword.cshtml",
+              "RelativeToolTip": "Views\\Account\\ResetPassword.cshtml",
+              "ViewState": "AgIAACYAAAAAAAAAAAAUwDgAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-04-18T17:33:49.192Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 44,
+              "Title": "PaymentController.cs",
+              "DocumentMoniker": "C:\\Users\\duong\\baitaplaptrinhmobile\\VietRental_ASP_NET_MVC\\VehicleRental\\Controllers\\PaymentController.cs",
+              "RelativeDocumentMoniker": "Controllers\\PaymentController.cs",
+              "ToolTip": "C:\\Users\\duong\\baitaplaptrinhmobile\\VietRental_ASP_NET_MVC\\VehicleRental\\Controllers\\PaymentController.cs",
+              "RelativeToolTip": "Controllers\\PaymentController.cs",
+              "ViewState": "AgIAALEAAAAAAAAAAAAQwMEAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-04-18T17:12:35.712Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "_AdminLayout.cshtml",
+              "DocumentMoniker": "C:\\Users\\duong\\baitaplaptrinhmobile\\VietRental_ASP_NET_MVC\\VehicleRental\\Views\\Shared\\_AdminLayout.cshtml",
+              "RelativeDocumentMoniker": "Views\\Shared\\_AdminLayout.cshtml",
+              "ToolTip": "C:\\Users\\duong\\baitaplaptrinhmobile\\VietRental_ASP_NET_MVC\\VehicleRental\\Views\\Shared\\_AdminLayout.cshtml",
+              "RelativeToolTip": "Views\\Shared\\_AdminLayout.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAGgAAAACAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-04-18T16:51:04.878Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 19,
+              "Title": "History.cshtml",
+              "DocumentMoniker": "C:\\Users\\duong\\baitaplaptrinhmobile\\VietRental_ASP_NET_MVC\\VehicleRental\\Views\\Payment\\History.cshtml",
+              "RelativeDocumentMoniker": "Views\\Payment\\History.cshtml",
+              "ToolTip": "C:\\Users\\duong\\baitaplaptrinhmobile\\VietRental_ASP_NET_MVC\\VehicleRental\\Views\\Payment\\History.cshtml",
+              "RelativeToolTip": "Views\\Payment\\History.cshtml",
+              "ViewState": "AgIAAC0AAAAAAAAAAAAAAEQAAAAGAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-04-18T16:20:58.12Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 22,
+              "Title": "Create.cshtml",
+              "DocumentMoniker": "C:\\Users\\duong\\baitaplaptrinhmobile\\VietRental_ASP_NET_MVC\\VehicleRental\\Views\\Payment\\Create.cshtml",
+              "RelativeDocumentMoniker": "Views\\Payment\\Create.cshtml",
+              "ToolTip": "C:\\Users\\duong\\baitaplaptrinhmobile\\VietRental_ASP_NET_MVC\\VehicleRental\\Views\\Payment\\Create.cshtml",
+              "RelativeToolTip": "Views\\Payment\\Create.cshtml",
+              "ViewState": "AgIAAGMAAAAAAAAAAAAAAG0AAAA/AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-04-18T16:20:25.161Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "Login.cshtml",
+              "DocumentMoniker": "C:\\Users\\duong\\baitaplaptrinhmobile\\VietRental_ASP_NET_MVC\\VehicleRental\\Views\\Account\\Login.cshtml",
+              "RelativeDocumentMoniker": "Views\\Account\\Login.cshtml",
+              "ToolTip": "C:\\Users\\duong\\baitaplaptrinhmobile\\VietRental_ASP_NET_MVC\\VehicleRental\\Views\\Account\\Login.cshtml",
+              "RelativeToolTip": "Views\\Account\\Login.cshtml",
+              "ViewState": "AgIAAAcAAAAAAAAAAAAiwEQAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-04-18T16:19:53.132Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 23,
+              "Title": "ViewModels.cs",
+              "DocumentMoniker": "C:\\Users\\duong\\baitaplaptrinhmobile\\VietRental_ASP_NET_MVC\\VehicleRental\\Models\\ViewModels.cs",
+              "RelativeDocumentMoniker": "Models\\ViewModels.cs",
+              "ToolTip": "C:\\Users\\duong\\baitaplaptrinhmobile\\VietRental_ASP_NET_MVC\\VehicleRental\\Models\\ViewModels.cs",
+              "RelativeToolTip": "Models\\ViewModels.cs",
+              "ViewState": "AgIAAGcAAAAAAAAAAAAwwGYAAAAtAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-04-18T16:19:40.933Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 14,
+              "Title": "Entities.cs",
+              "DocumentMoniker": "C:\\Users\\duong\\baitaplaptrinhmobile\\VietRental_ASP_NET_MVC\\VehicleRental\\Models\\Entities.cs",
+              "RelativeDocumentMoniker": "Models\\Entities.cs",
+              "ToolTip": "C:\\Users\\duong\\baitaplaptrinhmobile\\VietRental_ASP_NET_MVC\\VehicleRental\\Models\\Entities.cs",
+              "RelativeToolTip": "Models\\Entities.cs",
+              "ViewState": "AgIAAHcAAAAAAAAAAAAcwHwAAAAhAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-04-18T16:19:35.418Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 36,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "C:\\Users\\duong\\baitaplaptrinhmobile\\VietRental_ASP_NET_MVC\\VehicleRental\\Views\\Admin\\Index.cshtml",
+              "RelativeDocumentMoniker": "Views\\Admin\\Index.cshtml",
+              "ToolTip": "C:\\Users\\duong\\baitaplaptrinhmobile\\VietRental_ASP_NET_MVC\\VehicleRental\\Views\\Admin\\Index.cshtml",
+              "RelativeToolTip": "Views\\Admin\\Index.cshtml",
+              "ViewState": "AgIAAJwAAAAAAAAAAAAUwK4AAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-04-18T12:09:38.322Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 18,
+              "Title": "Promotions.cshtml",
+              "DocumentMoniker": "C:\\Users\\duong\\baitaplaptrinhmobile\\VietRental_ASP_NET_MVC\\VehicleRental\\Views\\Admin\\Promotions.cshtml",
+              "RelativeDocumentMoniker": "Views\\Admin\\Promotions.cshtml",
+              "ToolTip": "C:\\Users\\duong\\baitaplaptrinhmobile\\VietRental_ASP_NET_MVC\\VehicleRental\\Views\\Admin\\Promotions.cshtml",
+              "RelativeToolTip": "Views\\Admin\\Promotions.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAADQAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-04-18T12:09:34.601Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 38,
+              "Title": "Bookings.cshtml",
+              "DocumentMoniker": "C:\\Users\\duong\\baitaplaptrinhmobile\\VietRental_ASP_NET_MVC\\VehicleRental\\Views\\Admin\\Bookings.cshtml",
+              "RelativeDocumentMoniker": "Views\\Admin\\Bookings.cshtml",
+              "ToolTip": "C:\\Users\\duong\\baitaplaptrinhmobile\\VietRental_ASP_NET_MVC\\VehicleRental\\Views\\Admin\\Bookings.cshtml",
+              "RelativeToolTip": "Views\\Admin\\Bookings.cshtml",
+              "ViewState": "AgIAACsAAAAAAAAAAAAUwD0AAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-04-18T12:07:07.658Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "AdminController.cs",
+              "DocumentMoniker": "C:\\Users\\duong\\baitaplaptrinhmobile\\VietRental_ASP_NET_MVC\\VehicleRental\\Controllers\\AdminController.cs",
+              "RelativeDocumentMoniker": "Controllers\\AdminController.cs",
+              "ToolTip": "C:\\Users\\duong\\baitaplaptrinhmobile\\VietRental_ASP_NET_MVC\\VehicleRental\\Controllers\\AdminController.cs",
+              "RelativeToolTip": "Controllers\\AdminController.cs",
+              "ViewState": "AgIAAIkAAAAAAAAAAAAAAK0AAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-04-18T11:49:52.83Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 32,
+              "Title": "Create.cshtml",
+              "DocumentMoniker": "C:\\Users\\duong\\baitaplaptrinhmobile\\VietRental_ASP_NET_MVC\\VehicleRental\\Views\\Booking\\Create.cshtml",
+              "RelativeDocumentMoniker": "Views\\Booking\\Create.cshtml",
+              "ToolTip": "C:\\Users\\duong\\baitaplaptrinhmobile\\VietRental_ASP_NET_MVC\\VehicleRental\\Views\\Booking\\Create.cshtml",
+              "RelativeToolTip": "Views\\Booking\\Create.cshtml",
+              "ViewState": "AgIAAJ8AAAAAAAAAAAAcwK4AAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-04-18T11:44:50.074Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 39,
+              "Title": "BookingDetails.cshtml",
+              "DocumentMoniker": "C:\\Users\\duong\\baitaplaptrinhmobile\\VietRental_ASP_NET_MVC\\VehicleRental\\Views\\Admin\\BookingDetails.cshtml",
+              "RelativeDocumentMoniker": "Views\\Admin\\BookingDetails.cshtml",
+              "ToolTip": "C:\\Users\\duong\\baitaplaptrinhmobile\\VietRental_ASP_NET_MVC\\VehicleRental\\Views\\Admin\\BookingDetails.cshtml",
+              "RelativeToolTip": "Views\\Admin\\BookingDetails.cshtml",
+              "ViewState": "AgIAAEsAAAAAAAAAAAAUwF0AAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-04-18T11:33:33.684Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 31,
+              "Title": "Details.cshtml",
+              "DocumentMoniker": "C:\\Users\\duong\\baitaplaptrinhmobile\\VietRental_ASP_NET_MVC\\VehicleRental\\Views\\Booking\\Details.cshtml",
+              "RelativeDocumentMoniker": "Views\\Booking\\Details.cshtml",
+              "ToolTip": "C:\\Users\\duong\\baitaplaptrinhmobile\\VietRental_ASP_NET_MVC\\VehicleRental\\Views\\Booking\\Details.cshtml",
+              "RelativeToolTip": "Views\\Booking\\Details.cshtml",
+              "ViewState": "AgIAANAAAAAAAAAAAAAcwN8AAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-04-18T11:33:18.287Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 26,
+              "Title": "Privacy.cshtml",
+              "DocumentMoniker": "C:\\Users\\duong\\baitaplaptrinhmobile\\VietRental_ASP_NET_MVC\\VehicleRental\\Views\\Home\\Privacy.cshtml",
+              "RelativeDocumentMoniker": "Views\\Home\\Privacy.cshtml",
+              "ToolTip": "C:\\Users\\duong\\baitaplaptrinhmobile\\VietRental_ASP_NET_MVC\\VehicleRental\\Views\\Home\\Privacy.cshtml",
+              "RelativeToolTip": "Views\\Home\\Privacy.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA4AAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-04-18T11:32:19.245Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 28,
+              "Title": "Contact.cshtml",
+              "DocumentMoniker": "C:\\Users\\duong\\baitaplaptrinhmobile\\VietRental_ASP_NET_MVC\\VehicleRental\\Views\\Home\\Contact.cshtml",
+              "RelativeDocumentMoniker": "Views\\Home\\Contact.cshtml",
+              "ToolTip": "C:\\Users\\duong\\baitaplaptrinhmobile\\VietRental_ASP_NET_MVC\\VehicleRental\\Views\\Home\\Contact.cshtml",
+              "RelativeToolTip": "Views\\Home\\Contact.cshtml",
+              "ViewState": "AgIAAA0AAAAAAAAAAAAcwBwAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-04-18T11:32:14.423Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 29,
+              "Title": "About.cshtml",
+              "DocumentMoniker": "C:\\Users\\duong\\baitaplaptrinhmobile\\VietRental_ASP_NET_MVC\\VehicleRental\\Views\\Home\\About.cshtml",
+              "RelativeDocumentMoniker": "Views\\Home\\About.cshtml",
+              "ToolTip": "C:\\Users\\duong\\baitaplaptrinhmobile\\VietRental_ASP_NET_MVC\\VehicleRental\\Views\\Home\\About.cshtml",
+              "RelativeToolTip": "Views\\Home\\About.cshtml",
+              "ViewState": "AgIAAAoAAAAAAAAAAAAcwBkAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-04-18T11:32:12.335Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 17,
+              "Title": "Error.cshtml",
+              "DocumentMoniker": "C:\\Users\\duong\\baitaplaptrinhmobile\\VietRental_ASP_NET_MVC\\VehicleRental\\Views\\Shared\\Error.cshtml",
+              "RelativeDocumentMoniker": "Views\\Shared\\Error.cshtml",
+              "ToolTip": "C:\\Users\\duong\\baitaplaptrinhmobile\\VietRental_ASP_NET_MVC\\VehicleRental\\Views\\Shared\\Error.cshtml",
+              "RelativeToolTip": "Views\\Shared\\Error.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABYAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-04-18T11:31:28.788Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 16,
+              "Title": "BookingController.cs",
+              "DocumentMoniker": "C:\\Users\\duong\\baitaplaptrinhmobile\\VietRental_ASP_NET_MVC\\VehicleRental\\Controllers\\BookingController.cs",
+              "RelativeDocumentMoniker": "Controllers\\BookingController.cs",
+              "ToolTip": "C:\\Users\\duong\\baitaplaptrinhmobile\\VietRental_ASP_NET_MVC\\VehicleRental\\Controllers\\BookingController.cs",
+              "RelativeToolTip": "Controllers\\BookingController.cs",
+              "ViewState": "AgIAAHAAAAAAAAAAAAAgwFMAAABwAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-04-18T11:30:18.078Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 30,
+              "Title": "MyBookings.cshtml",
+              "DocumentMoniker": "C:\\Users\\duong\\baitaplaptrinhmobile\\VietRental_ASP_NET_MVC\\VehicleRental\\Views\\Booking\\MyBookings.cshtml",
+              "RelativeDocumentMoniker": "Views\\Booking\\MyBookings.cshtml",
+              "ToolTip": "C:\\Users\\duong\\baitaplaptrinhmobile\\VietRental_ASP_NET_MVC\\VehicleRental\\Views\\Booking\\MyBookings.cshtml",
+              "RelativeToolTip": "Views\\Booking\\MyBookings.cshtml",
+              "ViewState": "AgIAAGgAAAAAAAAAAAAcwHcAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-04-18T11:29:53.634Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 13,
+              "Title": "VehicleController.cs",
+              "DocumentMoniker": "C:\\Users\\duong\\baitaplaptrinhmobile\\VietRental_ASP_NET_MVC\\VehicleRental\\Controllers\\VehicleController.cs",
+              "RelativeDocumentMoniker": "Controllers\\VehicleController.cs",
+              "ToolTip": "C:\\Users\\duong\\baitaplaptrinhmobile\\VietRental_ASP_NET_MVC\\VehicleRental\\Controllers\\VehicleController.cs",
+              "RelativeToolTip": "Controllers\\VehicleController.cs",
+              "ViewState": "AgIAACQAAAAAAAAAAAAIwDsAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-04-18T11:29:31.066Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "_Layout.cshtml",
+              "DocumentMoniker": "C:\\Users\\duong\\baitaplaptrinhmobile\\VietRental_ASP_NET_MVC\\VehicleRental\\Views\\Shared\\_Layout.cshtml",
+              "RelativeDocumentMoniker": "Views\\Shared\\_Layout.cshtml",
+              "ToolTip": "C:\\Users\\duong\\baitaplaptrinhmobile\\VietRental_ASP_NET_MVC\\VehicleRental\\Views\\Shared\\_Layout.cshtml",
+              "RelativeToolTip": "Views\\Shared\\_Layout.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAJcAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-04-11T19:29:18.809Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 42,
+              "Title": "20260410094010_InitialCreate.cs",
+              "DocumentMoniker": "C:\\Users\\duong\\baitaplaptrinhmobile\\VietRental_ASP_NET_MVC\\VehicleRental\\Migrations\\20260410094010_InitialCreate.cs",
+              "RelativeDocumentMoniker": "Migrations\\20260410094010_InitialCreate.cs",
+              "ToolTip": "C:\\Users\\duong\\baitaplaptrinhmobile\\VietRental_ASP_NET_MVC\\VehicleRental\\Migrations\\20260410094010_InitialCreate.cs",
+              "RelativeToolTip": "Migrations\\20260410094010_InitialCreate.cs",
+              "ViewState": "AgIAAKsBAAAAAAAAAAAYwLwBAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-04-11T19:25:28.349Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 50,
+              "Title": "site.css",
+              "DocumentMoniker": "C:\\Users\\duong\\baitaplaptrinhmobile\\VietRental_ASP_NET_MVC\\VehicleRental\\wwwroot\\css\\site.css",
+              "RelativeDocumentMoniker": "wwwroot\\css\\site.css",
+              "ToolTip": "C:\\Users\\duong\\baitaplaptrinhmobile\\VietRental_ASP_NET_MVC\\VehicleRental\\wwwroot\\css\\site.css",
+              "RelativeToolTip": "wwwroot\\css\\site.css",
+              "ViewState": "AgIAAO4BAAAAAAAAAAAcwPoBAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003000|",
+              "WhenOpened": "2026-04-11T19:24:26.707Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 25,
+              "Title": "_ViewImports.cshtml",
+              "DocumentMoniker": "C:\\Users\\duong\\baitaplaptrinhmobile\\VietRental_ASP_NET_MVC\\VehicleRental\\Views\\_ViewImports.cshtml",
+              "RelativeDocumentMoniker": "Views\\_ViewImports.cshtml",
+              "ToolTip": "C:\\Users\\duong\\baitaplaptrinhmobile\\VietRental_ASP_NET_MVC\\VehicleRental\\Views\\_ViewImports.cshtml",
+              "RelativeToolTip": "Views\\_ViewImports.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-04-11T19:24:22.887Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 49,
+              "Title": "_ViewStart.cshtml",
+              "DocumentMoniker": "C:\\Users\\duong\\baitaplaptrinhmobile\\VietRental_ASP_NET_MVC\\VehicleRental\\Views\\_ViewStart.cshtml",
+              "RelativeDocumentMoniker": "Views\\_ViewStart.cshtml",
+              "ToolTip": "C:\\Users\\duong\\baitaplaptrinhmobile\\VietRental_ASP_NET_MVC\\VehicleRental\\Views\\_ViewStart.cshtml",
+              "RelativeToolTip": "Views\\_ViewStart.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-04-11T19:24:20.239Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 45,
+              "Title": "HomeController.cs",
+              "DocumentMoniker": "C:\\Users\\duong\\baitaplaptrinhmobile\\VietRental_ASP_NET_MVC\\VehicleRental\\Controllers\\HomeController.cs",
+              "RelativeDocumentMoniker": "Controllers\\HomeController.cs",
+              "ToolTip": "C:\\Users\\duong\\baitaplaptrinhmobile\\VietRental_ASP_NET_MVC\\VehicleRental\\Controllers\\HomeController.cs",
+              "RelativeToolTip": "Controllers\\HomeController.cs",
+              "ViewState": "AgIAAD0AAAAAAAAAAAAAwEwAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-04-11T19:23:54.229Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 27,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "C:\\Users\\duong\\baitaplaptrinhmobile\\VietRental_ASP_NET_MVC\\VehicleRental\\Views\\Home\\Index.cshtml",
+              "RelativeDocumentMoniker": "Views\\Home\\Index.cshtml",
+              "ToolTip": "C:\\Users\\duong\\baitaplaptrinhmobile\\VietRental_ASP_NET_MVC\\VehicleRental\\Views\\Home\\Index.cshtml",
+              "RelativeToolTip": "Views\\Home\\Index.cshtml",
+              "ViewState": "AgIAAAQBAAAAAAAAAAAcwBMBAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-04-11T19:23:34.2Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 51,
+              "Title": "site.js",
+              "DocumentMoniker": "C:\\Users\\duong\\baitaplaptrinhmobile\\VietRental_ASP_NET_MVC\\VehicleRental\\wwwroot\\js\\site.js",
+              "RelativeDocumentMoniker": "wwwroot\\js\\site.js",
+              "ToolTip": "C:\\Users\\duong\\baitaplaptrinhmobile\\VietRental_ASP_NET_MVC\\VehicleRental\\wwwroot\\js\\site.js",
+              "RelativeToolTip": "wwwroot\\js\\site.js",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001646|",
+              "WhenOpened": "2026-04-11T19:22:51.439Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "AccessDenied.cshtml",
+              "DocumentMoniker": "C:\\Users\\duong\\baitaplaptrinhmobile\\VietRental_ASP_NET_MVC\\VehicleRental\\Views\\Account\\AccessDenied.cshtml",
+              "RelativeDocumentMoniker": "Views\\Account\\AccessDenied.cshtml",
+              "ToolTip": "C:\\Users\\duong\\baitaplaptrinhmobile\\VietRental_ASP_NET_MVC\\VehicleRental\\Views\\Account\\AccessDenied.cshtml",
+              "RelativeToolTip": "Views\\Account\\AccessDenied.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAkAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-04-11T17:35:26.045Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 37,
+              "Title": "Customers.cshtml",
+              "DocumentMoniker": "C:\\Users\\duong\\baitaplaptrinhmobile\\VietRental_ASP_NET_MVC\\VehicleRental\\Views\\Admin\\Customers.cshtml",
+              "RelativeDocumentMoniker": "Views\\Admin\\Customers.cshtml",
+              "ToolTip": "C:\\Users\\duong\\baitaplaptrinhmobile\\VietRental_ASP_NET_MVC\\VehicleRental\\Views\\Admin\\Customers.cshtml",
+              "RelativeToolTip": "Views\\Admin\\Customers.cshtml",
+              "ViewState": "AgIAACwAAAAAAAAAAAAUwD4AAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-04-11T17:35:15.758Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 41,
+              "Title": "AppDbContextModelSnapshot.cs",
+              "DocumentMoniker": "C:\\Users\\duong\\baitaplaptrinhmobile\\VietRental_ASP_NET_MVC\\VehicleRental\\Migrations\\AppDbContextModelSnapshot.cs",
+              "RelativeDocumentMoniker": "Migrations\\AppDbContextModelSnapshot.cs",
+              "ToolTip": "C:\\Users\\duong\\baitaplaptrinhmobile\\VietRental_ASP_NET_MVC\\VehicleRental\\Migrations\\AppDbContextModelSnapshot.cs",
+              "RelativeToolTip": "Migrations\\AppDbContextModelSnapshot.cs",
+              "ViewState": "AgIAAOMCAAAAAAAAAAAYwPQCAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-04-11T16:43:30.154Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 48,
+              "Title": "launchSettings.json",
+              "DocumentMoniker": "C:\\Users\\duong\\baitaplaptrinhmobile\\VietRental_ASP_NET_MVC\\VehicleRental\\Properties\\launchSettings.json",
+              "RelativeDocumentMoniker": "Properties\\launchSettings.json",
+              "ToolTip": "C:\\Users\\duong\\baitaplaptrinhmobile\\VietRental_ASP_NET_MVC\\VehicleRental\\Properties\\launchSettings.json",
+              "RelativeToolTip": "Properties\\launchSettings.json",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAsAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
+              "WhenOpened": "2026-04-11T16:43:07.137Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "Register.cshtml",
+              "DocumentMoniker": "C:\\Users\\duong\\baitaplaptrinhmobile\\VietRental_ASP_NET_MVC\\VehicleRental\\Views\\Account\\Register.cshtml",
+              "RelativeDocumentMoniker": "Views\\Account\\Register.cshtml",
+              "ToolTip": "C:\\Users\\duong\\baitaplaptrinhmobile\\VietRental_ASP_NET_MVC\\VehicleRental\\Views\\Account\\Register.cshtml",
+              "RelativeToolTip": "Views\\Account\\Register.cshtml",
+              "ViewState": "AgIAACcAAAAAAAAAAAAUwFQAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-04-11T16:24:03.911Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 43,
+              "Title": "AppDbContext.cs",
+              "DocumentMoniker": "C:\\Users\\duong\\baitaplaptrinhmobile\\VietRental_ASP_NET_MVC\\VehicleRental\\Data\\AppDbContext.cs",
+              "RelativeDocumentMoniker": "Data\\AppDbContext.cs",
+              "ToolTip": "C:\\Users\\duong\\baitaplaptrinhmobile\\VietRental_ASP_NET_MVC\\VehicleRental\\Data\\AppDbContext.cs",
+              "RelativeToolTip": "Data\\AppDbContext.cs",
+              "ViewState": "AgIAAHIAAAAAAAAAAAAYwIMAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-04-10T08:58:15.494Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 12,
+              "Title": "Program.cs",
+              "DocumentMoniker": "C:\\Users\\duong\\baitaplaptrinhmobile\\VietRental_ASP_NET_MVC\\VehicleRental\\Program.cs",
+              "RelativeDocumentMoniker": "Program.cs",
+              "ToolTip": "C:\\Users\\duong\\baitaplaptrinhmobile\\VietRental_ASP_NET_MVC\\VehicleRental\\Program.cs",
+              "RelativeToolTip": "Program.cs",
+              "ViewState": "AgIAACAAAAAAAAAAAAAkwFIAAAAKAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-04-10T08:55:10.226Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 52,
+              "Title": "appsettings.json",
+              "DocumentMoniker": "C:\\Users\\duong\\baitaplaptrinhmobile\\VietRental_ASP_NET_MVC\\VehicleRental\\appsettings.json",
+              "RelativeDocumentMoniker": "appsettings.json",
+              "ToolTip": "C:\\Users\\duong\\baitaplaptrinhmobile\\VietRental_ASP_NET_MVC\\VehicleRental\\appsettings.json",
+              "RelativeToolTip": "appsettings.json",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAsAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
+              "WhenOpened": "2026-04-10T08:48:10.126Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "AccountController.cs",
+              "DocumentMoniker": "C:\\Users\\duong\\baitaplaptrinhmobile\\VietRental_ASP_NET_MVC\\VehicleRental\\Controllers\\AccountController.cs",
+              "RelativeDocumentMoniker": "Controllers\\AccountController.cs",
+              "ToolTip": "C:\\Users\\duong\\baitaplaptrinhmobile\\VietRental_ASP_NET_MVC\\VehicleRental\\Controllers\\AccountController.cs*",
+              "RelativeToolTip": "Controllers\\AccountController.cs*",
+              "ViewState": "AgIAAKkAAAAAAAAAAAAwwMkAAAAFAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-04-10T08:45:02.231Z",
+              "EditorCaption": ""
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

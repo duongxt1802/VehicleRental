@@ -1,0 +1,119 @@
+@model List<VehicleRental.Models.Booking>
+@{
+    ViewData["Title"] = "Đơn thuê của tôi";
+}
+
+<div class="page-hero">
+    <div class="container">
+        <h1><i class="fas fa-list me-3 text-warning"></i>Đơn thuê của tôi</h1>
+    </div>
+</div>
+
+<div class="container py-5">
+    @if (!Model.Any())
+    {
+        <div class="text-center py-5">
+            <i class="fas fa-inbox fa-4x text-muted opacity-25 d-block mb-4"></i>
+            <h4 class="text-muted">Bạn chưa có đơn thuê nào</h4>
+            <a asp-controller="Vehicle" asp-action="Index" class="btn btn-accent mt-3">
+                <i class="fas fa-search me-2"></i>Tìm xe ngay
+            </a>
+        </div>
+    }
+    else
+    {
+        <div class="row g-4">
+            @foreach (var b in Model)
+            {
+                <div class="col-12">
+                    <div class="bg-white rounded-xl shadow-soft p-4">
+                        <div class="row align-items-center g-3">
+                            <div class="col-md-1 text-center">
+                                <div class="fw-bold text-muted small">##@b.BookingId</div>
+                            </div>
+                            <div class="col-md-3">
+                                <div class="vehicle-brand">@b.Vehicle?.Brand?.BrandName • @b.Vehicle?.VehicleType?.TypeName</div>
+                                <div class="vehicle-name fw-bold">@b.Vehicle?.ModelName</div>
+                                <small class="text-muted">@b.Vehicle?.LicensePlate</small>
+                            </div>
+                            <div class="col-md-3">
+                                <div class="small text-muted mb-1">Thời gian thuê</div>
+                                <div class="fw-semibold">@b.StartDate.ToString("dd/MM/yyyy") → @b.EndDate.ToString("dd/MM/yyyy")</div>
+                                <small class="text-muted">@b.TotalDays ngày</small>
+                            </div>
+                            <div class="col-md-2 text-center">
+                                <span class="badge bg-@b.StatusBadge fs-6 px-3 py-2">@b.StatusText</span>
+                            </div>
+                            <div class="col-md-2 text-end">
+                                <div class="fw-bold text-accent fs-5">@b.TotalAmount.ToString("N0")đ</div>
+                                @{
+                                    var payment = b.Payments.FirstOrDefault();
+                                    if (payment != null)
+                                    {
+                                        <small class="text-muted">@payment.PaymentMethod</small>
+                                    }
+                                }
+                            </div>
+                            <div class="col-md-1 text-end">
+                                <div class="d-flex flex-column gap-2">
+                                    <a asp-action="Details" asp-route-id="@b.BookingId"
+                                       class="btn btn-sm btn-outline-secondary">Chi tiết</a>
+                                    @if (!b.Payments.Any() || b.Payments.Any(p => p.PaymentStatus != "Paid"))
+                                    {
+                                        <a asp-controller="Payment" asp-action="Create" asp-route-bookingId="@b.BookingId"
+                                           class="btn btn-sm btn-accent">Thanh toán</a>
+                                    }
+                                    @if (b.Status == "Pending" || b.Status == "Confirmed")
+                                    {
+                                        <button class="btn btn-sm btn-outline-danger"
+                                                onclick="confirmCancel(@b.BookingId)">Hủy</button>
+                                    }
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row mt-2">
+                            <div class="col-12">
+                                <small class="text-muted">Đặt lúc: @b.CreatedAt.ToString("dd/MM/yyyy HH:mm")</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    }
+</div>
+
+<!-- Cancel Modal -->
+<div class="modal fade" id="cancelModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Xác nhận hủy đơn</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <form id="cancelForm" method="post">
+                @Html.AntiForgeryToken()
+                <div class="modal-body">
+                    <p>Bạn có chắc chắn muốn hủy đơn hàng này?</p>
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">Lý do hủy</label>
+                        <textarea name="reason" class="form-control" rows="3" placeholder="Nhập lý do hủy..."></textarea>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Đóng</button>
+                    <button type="submit" class="btn btn-danger">Xác nhận hủy</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+<script>
+function confirmCancel(id) {
+    document.getElementById('cancelForm').action = '/Booking/Cancel/' + id;
+    new bootstrap.Modal(document.getElementById('cancelModal')).show();
+}
+</script>
+}

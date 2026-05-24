@@ -1,0 +1,326 @@
+@model VehicleRental.Models.Vehicle
+@{
+    ViewData["Title"] = Model.ModelName;
+    var avgRating = Model.Reviews.Any() ? Model.Reviews.Average(r => r.Rating) : 0;
+    var related = ViewBag.RelatedVehicles as List<VehicleRental.Models.Vehicle> ?? new();
+
+    var orderedGallery = Model.VehicleImages
+        .OrderByDescending(i => i.IsPrimary)
+        .ThenBy(i => i.SortOrder)
+        .ThenBy(i => i.ImageId)
+        .Select(i => i.ImageUrl.Trim())
+        .Where(u => !string.IsNullOrWhiteSpace(u))
+        .ToList();
+    var galleryUrls = new List<string>();
+    if (!string.IsNullOrWhiteSpace(Model.ThumbnailUrl))
+        galleryUrls.Add(Model.ThumbnailUrl.Trim());
+    foreach (var raw in orderedGallery)
+    {
+        var u = raw.Trim();
+        if (galleryUrls.Any(x => string.Equals(x, u, StringComparison.OrdinalIgnoreCase))) continue;
+        galleryUrls.Add(u);
+    }
+    if (galleryUrls.Count == 0 && orderedGallery.Count > 0)
+        galleryUrls = orderedGallery.Select(u => u.Trim()).Distinct(StringComparer.OrdinalIgnoreCase).ToList();
+}
+
+<div class="page-hero">
+    <div class="container">
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="/" class="text-warning">Trang chủ</a></li>
+                <li class="breadcrumb-item"><a asp-controller="Vehicle" asp-action="Index" class="text-warning">Thuê xe</a></li>
+                <li class="breadcrumb-item active text-white-50">@Model.ModelName</li>
+            </ol>
+        </nav>
+        <h1>@Model.ModelName</h1>
+        <span class="badge bg-@Model.StatusBadge fs-6">@Model.StatusText</span>
+    </div>
+</div>
+
+<div class="container py-5">
+    <div class="row g-4">
+        <div class="col-lg-8">
+            <!-- IMAGES (carousel: nhiều ảnh, mũi tên + tự động) -->
+            <div class="bg-white rounded-xl shadow-soft p-3 mb-4">
+                @if (galleryUrls.Count > 0)
+                {
+                    <div class="vehicle-gallery position-relative rounded-xl overflow-hidden" id="vehicleGallery" style="height:min(55vh, 480px);">
+                        @for (var gi = 0; gi < galleryUrls.Count; gi++)
+                        {
+                            <img src="@galleryUrls[gi]" alt="@Model.ModelName" class="vehicle-gallery-slide @(gi == 0 ? "active" : "")" loading="@(gi == 0 ? "eager" : "lazy")" />
+                        }
+                        @if (galleryUrls.Count > 1)
+                        {
+                            <button type="button" class="vehicle-gallery-nav vehicle-gallery-prev" aria-label="Ảnh trước"><i class="fas fa-chevron-left"></i></button>
+                            <button type="button" class="vehicle-gallery-nav vehicle-gallery-next" aria-label="Ảnh sau"><i class="fas fa-chevron-right"></i></button>
+                            <div class="vehicle-gallery-hint small"><i class="fas fa-images me-1"></i>@galleryUrls.Count ảnh · tự động 5s (dừng khi đưa chuột vào)</div>
+                        }
+                    </div>
+                    @* Hiển thị đủ từng ảnh dưới khung lớn (cuộn ngang nếu nhiều) *@
+                    @if (galleryUrls.Count > 1)
+                    {
+                        <div class="vehicle-gallery-thumbs mt-2" id="vehicleGalleryThumbs" role="tablist" aria-label="Tất cả ảnh xe">
+                            @for (var gi = 0; gi < galleryUrls.Count; gi++)
+                            {
+                                <button type="button" class="vehicle-gallery-thumb @(gi == 0 ? "active" : "")" data-index="@gi" aria-label="Xem ảnh @(gi + 1)" aria-current="@(gi == 0 ? "true" : "false")">
+                                    <img src="@galleryUrls[gi]" alt="" loading="lazy" />
+                                </button>
+                            }
+                        </div>
+                    }
+                    @if (galleryUrls.Count == 1)
+                    {
+                        <div class="small text-muted mt-2 text-center">1 ảnh</div>
+                    }
+                }
+                else
+                {
+                    <div class="no-vehicle-img rounded-xl" style="height:400px;font-size:6rem;">
+                        <i class="fas @Model.VehicleType?.IconClass"></i>
+                    </div>
+                }
+            </div>
+
+            <!-- INFO -->
+            <div class="bg-white rounded-xl shadow-soft p-4 mb-4">
+                <div class="d-flex justify-content-between align-items-start mb-3">
+                    <div>
+                        <span class="text-accent fw-bold small text-uppercase">@Model.Brand?.BrandName • @Model.VehicleType?.TypeName</span>
+                        <h2 class="fw-bold mt-1">@Model.ModelName</h2>
+                    </div>
+                    <div class="text-end">
+                        <div class="stars">
+                            @for (int i = 1; i <= 5; i++) { <i class="fas fa-star@(i <= Math.Round(avgRating) ? "" : " opacity-25")"></i> }
+                        </div>
+                        <small class="text-muted">@avgRating.ToString("F1") / 5 (@Model.Reviews.Count đánh giá)</small>
+                    </div>
+                </div>
+
+                <div class="row g-3 mb-4">
+                    @if (Model.Seats.HasValue) {
+                        <div class="col-6 col-md-3">
+                            <div class="text-center p-3 bg-light rounded">
+                                <i class="fas fa-user-friends text-warning d-block mb-1 fs-5"></i>
+                                <small class="text-muted d-block">Số chỗ</small>
+                                <strong>@Model.Seats chỗ</strong>
+                            </div>
+                        </div>
+                    }
+                    @if (!string.IsNullOrEmpty(Model.FuelType)) {
+                        <div class="col-6 col-md-3">
+                            <div class="text-center p-3 bg-light rounded">
+                                <i class="fas fa-gas-pump text-warning d-block mb-1 fs-5"></i>
+                                <small class="text-muted d-block">Nhiên liệu</small>
+                                <strong>@Model.FuelType</strong>
+                            </div>
+                        </div>
+                    }
+                    @if (!string.IsNullOrEmpty(Model.Transmission)) {
+                        <div class="col-6 col-md-3">
+                            <div class="text-center p-3 bg-light rounded">
+                                <i class="fas fa-cogs text-warning d-block mb-1 fs-5"></i>
+                                <small class="text-muted d-block">Hộp số</small>
+                                <strong>@Model.Transmission</strong>
+                            </div>
+                        </div>
+                    }
+                    @if (Model.Year.HasValue) {
+                        <div class="col-6 col-md-3">
+                            <div class="text-center p-3 bg-light rounded">
+                                <i class="fas fa-calendar text-warning d-block mb-1 fs-5"></i>
+                                <small class="text-muted d-block">Năm SX</small>
+                                <strong>@Model.Year</strong>
+                            </div>
+                        </div>
+                    }
+                </div>
+
+                @if (!string.IsNullOrEmpty(Model.Description))
+                {
+                    <h6 class="fw-bold mb-2">Mô tả</h6>
+                    <p class="text-muted">@Model.Description</p>
+                }
+            </div>
+
+            <!-- REVIEWS -->
+            <div class="bg-white rounded-xl shadow-soft p-4">
+                <h5 class="fw-bold mb-4">Đánh giá từ khách hàng</h5>
+                @if (!Model.Reviews.Any())
+                {
+                    <p class="text-muted text-center py-3">Chưa có đánh giá nào.</p>
+                }
+                @foreach (var r in Model.Reviews.Where(r => r.IsPublished).OrderByDescending(r => r.CreatedAt))
+                {
+                    <div class="d-flex gap-3 mb-4 pb-4 border-bottom">
+                        <div class="review-avatar flex-shrink-0">@r.User?.FullName.FirstOrDefault()</div>
+                        <div>
+                            <div class="d-flex align-items-center gap-2 mb-1">
+                                <strong>@r.User?.FullName</strong>
+                                <div class="stars small">
+                                    @for (int i = 1; i <= 5; i++) { <i class="fas fa-star@(i <= r.Rating ? "" : " opacity-25")"></i> }
+                                </div>
+                            </div>
+                            <small class="text-muted d-block mb-1">@r.CreatedAt.ToString("dd/MM/yyyy")</small>
+                            <p class="mb-0">@r.Comment</p>
+                        </div>
+                    </div>
+                }
+            </div>
+        </div>
+
+        <!-- SIDEBAR -->
+        <div class="col-lg-4">
+            <div class="sticky-sidebar">
+            @if (Model.Status != "Available")
+            {
+                <div class="alert alert-warning mb-3 border-0 shadow-sm">
+                    @if (Model.Status == "Rented")
+                    {
+                        <strong><i class="fas fa-user-lock me-2"></i>Đã có khách thuê</strong>
+                        <p class="mb-0 small mt-2 opacity-75">Xe này đã được xác nhận trong đơn thuê. Trạng thái đồng bộ giữa trang khách và quản trị: bạn không thể đặt xe lúc này. Vui lòng chọn phương tiện khác.</p>
+                    }
+                    else if (Model.Status == "Maintenance")
+                    {
+                        <strong><i class="fas fa-wrench me-2"></i>Đang bảo dưỡng</strong>
+                        <p class="mb-0 small mt-2 opacity-75">Xe tạm thời không phục vụ cho thuê.</p>
+                    }
+                    else
+                    {
+                        <strong><i class="fas fa-pause-circle me-2"></i>Không thể đặt xe</strong>
+                        <p class="mb-0 small mt-2 opacity-75">Trạng thái xe: @Model.StatusText (@Model.Status). Vui lòng liên hệ hotline để được tư vấn.</p>
+                    }
+                </div>
+            }
+            <div class="booking-summary mb-4">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <div class="vehicle-price" style="color:#fff;">
+                        @Model.PricePerDay.ToString("N0")đ<small style="color:rgba(255,255,255,0.6);font-size:0.75rem;">/ngày</small>
+                    </div>
+                    @if (Model.PricePerHour.HasValue)
+                    {
+                        <small style="color:rgba(255,255,255,0.6);">@Model.PricePerHour?.ToString("N0")đ/giờ</small>
+                    }
+                </div>
+
+                <div class="mb-3">
+                    <label class="text-white-50 small d-block mb-1">Biển số</label>
+                    <span class="fw-bold">@Model.LicensePlate</span>
+                </div>
+                @if (!string.IsNullOrEmpty(Model.Color))
+                {
+                    <div class="mb-3">
+                        <label class="text-white-50 small d-block mb-1">Màu sắc</label>
+                        <span class="fw-bold">@Model.Color</span>
+                    </div>
+                }
+
+                @if (Model.Status == "Available")
+                {
+                    <a asp-controller="Booking" asp-action="Create" asp-route-vehicleId="@Model.VehicleId"
+                       class="btn btn-accent w-100 btn-lg mt-3">
+                        <i class="fas fa-calendar-check me-2"></i>Đặt xe ngay
+                    </a>
+                }
+                else
+                {
+                    <button class="btn btn-secondary w-100 btn-lg mt-3" disabled>
+                        <i class="fas fa-times-circle me-2"></i>@(Model.Status == "Rented" ? "Đã có khách thuê" : Model.StatusText)
+                    </button>
+                }
+            </div>
+
+            <!-- SPECS -->
+            <div class="bg-white rounded-xl shadow-soft p-4 mb-4">
+                <h6 class="fw-bold mb-3">Thông số kỹ thuật</h6>
+                <table class="table table-borderless table-sm mb-0">
+                    <tr><td class="text-muted">Hãng xe</td><td class="fw-semibold">@Model.Brand?.BrandName</td></tr>
+                    <tr><td class="text-muted">Loại xe</td><td class="fw-semibold">@Model.VehicleType?.TypeName</td></tr>
+                    @if (Model.Year.HasValue) { <tr><td class="text-muted">Năm SX</td><td class="fw-semibold">@Model.Year</td></tr> }
+                    @if (Model.Seats.HasValue) { <tr><td class="text-muted">Số chỗ</td><td class="fw-semibold">@Model.Seats chỗ</td></tr> }
+                    @if (!string.IsNullOrEmpty(Model.FuelType)) { <tr><td class="text-muted">Nhiên liệu</td><td class="fw-semibold">@Model.FuelType</td></tr> }
+                    @if (!string.IsNullOrEmpty(Model.Transmission)) { <tr><td class="text-muted">Hộp số</td><td class="fw-semibold">@Model.Transmission</td></tr> }
+                    <tr><td class="text-muted">Biển số</td><td class="fw-semibold">@Model.LicensePlate</td></tr>
+                    <tr><td class="text-muted">Số KM</td><td class="fw-semibold">@Model.Mileage.ToString("N0") km</td></tr>
+                </table>
+            </div>
+        </div>
+    </div>
+   
+
+    <!-- RELATED -->
+    @if (related.Any())
+    {
+        <div class="mt-5">
+            <h4 class="fw-bold mb-4">Xe cùng loại</h4>
+            <div class="row g-4">
+                @foreach (var v in related)
+                {
+                    <div class="col-sm-6 col-lg-3">
+                        <div class="vehicle-card card">
+                            <div class="card-img-wrapper" style="height:160px;">
+                                @if (!string.IsNullOrEmpty(v.DisplayImageUrl))
+                                    { <img src="@v.DisplayImageUrl" alt="@v.ModelName" /> }
+                                else
+                                    { <div class="no-vehicle-img"><i class="fas fa-car fa-2x"></i></div> }
+                            </div>
+                            <div class="card-body">
+                                <div class="vehicle-brand">@v.Brand?.BrandName</div>
+                                <h6 class="vehicle-name">@v.ModelName</h6>
+                                <div class="vehicle-price">@v.PricePerDay.ToString("N0")đ<small>/ngày</small></div>
+                                <a asp-controller="Vehicle" asp-action="Details" asp-route-id="@v.VehicleId"
+                                   class="btn btn-outline-secondary btn-sm w-100 mt-2">Xem chi tiết</a>
+                            </div>
+                        </div>
+                    </div>
+                }
+            </div>
+        </div>
+    }
+</div>
+
+@section Scripts {
+    @if (galleryUrls.Count > 1)
+    {
+        <script>
+            (function () {
+                const root = document.getElementById('vehicleGallery');
+                if (!root) return;
+                const slides = root.querySelectorAll('.vehicle-gallery-slide');
+                const thumbsWrap = document.getElementById('vehicleGalleryThumbs');
+                const thumbs = thumbsWrap ? thumbsWrap.querySelectorAll('.vehicle-gallery-thumb') : [];
+                const prevBtn = root.querySelector('.vehicle-gallery-prev');
+                const nextBtn = root.querySelector('.vehicle-gallery-next');
+                if (slides.length <= 1) return;
+                let idx = 0;
+                let timer = null;
+                const INTERVAL_MS = 5000;
+                function show(i) {
+                    idx = (i + slides.length) % slides.length;
+                    slides.forEach((s, j) => s.classList.toggle('active', j === idx));
+                    thumbs.forEach((t, j) => {
+                        t.classList.toggle('active', j === idx);
+                        t.setAttribute('aria-current', j === idx ? 'true' : 'false');
+                    });
+                    const activeThumb = thumbs[idx];
+                    if (activeThumb && thumbsWrap) {
+                        activeThumb.scrollIntoView({ behavior: 'smooth', inline: 'nearest', block: 'nearest' });
+                    }
+                }
+                function next() { show(idx + 1); }
+                function startTimer() {
+                    clearInterval(timer);
+                    timer = setInterval(next, INTERVAL_MS);
+                }
+                prevBtn?.addEventListener('click', () => { show(idx - 1); startTimer(); });
+                nextBtn?.addEventListener('click', () => { show(idx + 1); startTimer(); });
+                thumbs.forEach((t, i) => t.addEventListener('click', () => { show(i); startTimer(); }));
+                root.addEventListener('mouseenter', () => clearInterval(timer));
+                thumbsWrap?.addEventListener('mouseenter', () => clearInterval(timer));
+                root.addEventListener('mouseleave', startTimer);
+                thumbsWrap?.addEventListener('mouseleave', startTimer);
+                startTimer();
+            })();
+        </script>
+    }
+}

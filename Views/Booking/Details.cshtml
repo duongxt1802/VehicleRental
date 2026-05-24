@@ -1,0 +1,224 @@
+@model VehicleRental.Models.Booking
+@{
+    ViewData["Title"] = "Chi tiết đơn #" + Model.BookingId;
+}
+
+<div class="page-hero">
+    <div class="container">
+        <h1><i class="fas fa-receipt me-3 text-warning"></i>Đơn thuê #@Model.BookingId</h1>
+        <span class="badge bg-@Model.StatusBadge fs-6">@Model.StatusText</span>
+    </div>
+</div>
+
+<div class="container py-5">
+    <div class="row g-4">
+
+        <!-- LEFT SIDE -->
+        <div class="col-lg-8">
+
+            <!-- Vehicle -->
+            <div class="bg-white rounded-xl shadow-soft p-4 mb-4">
+                <h5 class="fw-bold mb-3">
+                    <i class="fas fa-car text-warning me-2"></i>Phương tiện
+                </h5>
+                <div>
+                    <div class="text-accent fw-bold small">
+                        @Model.Vehicle?.Brand?.BrandName • @Model.Vehicle?.VehicleType?.TypeName
+                    </div>
+                    <h5 class="fw-bold">@Model.Vehicle?.ModelName</h5>
+                    <div class="text-muted">Biển số: @Model.Vehicle?.LicensePlate</div>
+                </div>
+            </div>
+
+            <!-- Booking Info -->
+            <div class="bg-white rounded-xl shadow-soft p-4 mb-4">
+                <h5 class="fw-bold mb-3">
+                    <i class="fas fa-info-circle text-warning me-2"></i>Thông tin đặt xe
+                </h5>
+
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <div class="text-muted small">Ngày bắt đầu</div>
+                        <div class="fw-semibold">@Model.StartDate.ToString("dd/MM/yyyy")</div>
+                    </div>
+
+                    <div class="col-md-6">
+                        <div class="text-muted small">Ngày kết thúc</div>
+                        <div class="fw-semibold">@Model.EndDate.ToString("dd/MM/yyyy")</div>
+                    </div>
+
+                    <div class="col-md-6">
+                        <div class="text-muted small">Số ngày</div>
+                        <div class="fw-semibold">@Model.TotalDays ngày</div>
+                    </div>
+
+                    @if (!string.IsNullOrEmpty(Model.PickupLocation))
+                    {
+                        <div class="col-md-6">
+                            <div class="text-muted small">Địa điểm nhận xe</div>
+                            <div class="fw-semibold">@Model.PickupLocation</div>
+                        </div>
+                    }
+
+                    @if (!string.IsNullOrEmpty(Model.Note))
+                    {
+                        <div class="col-12">
+                            <div class="text-muted small">Ghi chú</div>
+                            <div class="fw-semibold">@Model.Note</div>
+                        </div>
+                    }
+                </div>
+            </div>
+
+            <!-- ✅ LỊCH SỬ ĐƠN HÀNG (ĐÃ CHUYỂN SANG TRÁI & PHÓNG TO) -->
+            <div class="bg-white rounded-xl shadow-soft p-4 mb-4">
+                <h5 class="fw-bold mb-4">
+                    <i class="fas fa-clock-rotate-left text-warning me-2"></i>Lịch sử đơn hàng
+                </h5>
+
+                <div class="timeline">
+
+                    <div class="d-flex gap-3 mb-4">
+                        <div class="text-warning fs-5">
+                            <i class="fas fa-circle-check"></i>
+                        </div>
+                        <div>
+                            <div class="fw-semibold">Đặt xe thành công</div>
+                            <div class="text-muted">
+                                @Model.CreatedAt.ToString("dd/MM/yyyy HH:mm")
+                            </div>
+                        </div>
+                    </div>
+
+                    @if (Model.ConfirmedAt.HasValue)
+                    {
+                        <div class="d-flex gap-3 mb-4">
+                            <div class="text-success fs-5">
+                                <i class="fas fa-circle-check"></i>
+                            </div>
+                            <div>
+                                <div class="fw-semibold">Xác nhận đơn</div>
+                                <div class="text-muted">
+                                    @Model.ConfirmedAt?.ToString("dd/MM/yyyy HH:mm")
+                                </div>
+                            </div>
+                        </div>
+                    }
+
+                    @if (Model.CancelledAt.HasValue)
+                    {
+                        <div class="d-flex gap-3">
+                            <div class="text-danger fs-5">
+                                <i class="fas fa-circle-xmark"></i>
+                            </div>
+                            <div>
+                                <div class="fw-semibold">Đã hủy</div>
+                                <div class="text-muted">
+                                    @Model.CancelledAt?.ToString("dd/MM/yyyy HH:mm")
+                                </div>
+                                @if (!string.IsNullOrEmpty(Model.CancelReason))
+                                {
+                                    <div class="text-muted">@Model.CancelReason</div>
+                                }
+                            </div>
+                        </div>
+                    }
+                </div>
+
+                <!-- BUTTON -->
+                <div class="mt-4 d-flex gap-3">
+                    <a asp-action="MyBookings"
+                       class="btn btn-outline-secondary w-100">
+                        ← Quay lại
+                    </a>
+
+                    @if (Model.Status == "Pending" || Model.Status == "Confirmed")
+                    {
+                        <button onclick="confirmCancel(@Model.BookingId)"
+                                class="btn btn-outline-danger w-100">
+                            Hủy đơn
+                        </button>
+                    }
+                </div>
+            </div>
+
+            <!-- Review -->
+            @if (Model.Status == "Completed" && !Model.Reviews.Any())
+            {
+                <div class="bg-white rounded-xl shadow-soft p-4 mb-4">
+                    <h5 class="fw-bold mb-3">
+                        <i class="fas fa-star text-warning me-2"></i>Đánh giá chuyến đi
+                    </h5>
+
+                    <form asp-action="AddReview" method="post">
+                        @Html.AntiForgeryToken()
+                        <input type="hidden" name="bookingId" value="@Model.BookingId" />
+                        <input type="hidden" name="vehicleId" value="@Model.VehicleId" />
+
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold">Đánh giá sao</label>
+                            <div class="d-flex gap-2">
+                                @for (int i = 1; i <= 5; i++)
+                                {
+                            <input type="radio" name="rating" value="@i" /> 
+                            @i
+                                       
+                              }
+                            </div>
+                        </div>
+
+                        <textarea name="comment" class="form-control mb-3"
+                              placeholder="Chia sẻ trải nghiệm..."></textarea>
+
+                        <button class="btn btn-accent">Gửi đánh giá</button>
+                    </form>
+                </div>
+            }
+        </div>
+
+        <!-- RIGHT SIDE -->
+        <div class="col-lg-4">
+            <div class="booking-summary">
+                <h5 class="fw-bold mb-4">
+                    <i class="fas fa-receipt me-2 text-warning"></i>Thanh toán
+                </h5>
+
+                <div class="price-row">
+                    <span>Tạm tính (@Model.TotalDays ngày)</span>
+                    <span>@Model.BaseAmount.ToString("N0")đ</span>
+                </div>
+
+                <div class="price-row total">
+                    <span>Tổng cộng</span>
+                    <span>@Model.TotalAmount.ToString("N0")đ</span>
+                </div>
+
+                @foreach (var p in Model.Payments)
+                {
+                    <div class="mt-3 border-top pt-3">
+                        <div class="d-flex justify-content-between small">
+                            <span>Phương thức</span>
+                            <span>@p.PaymentMethod</span>
+                        </div>
+
+                        <div class="d-flex justify-content-between small">
+                            <span>Trạng thái</span>
+                            <span class="badge bg-@(p.PaymentStatus == "Paid" ? "success" : "warning")">
+                                @(p.PaymentStatus == "Paid" ? "Đã TT" : "Chờ TT")
+                            </span>
+                        </div>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        function confirmCancel(id) {
+            document.getElementById('cancelForm').action = '/Booking/Cancel/' + id;
+            new bootstrap.Modal(document.getElementById('cancelModal')).show();
+        }
+    </script>
+}

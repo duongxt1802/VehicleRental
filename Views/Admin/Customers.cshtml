@@ -1,0 +1,62 @@
+@model List<VehicleRental.Models.User>
+@{
+    ViewData["Title"] = "Quản lý khách hàng";
+    ViewData["ActiveMenu"] = "customers";
+    Layout = "_AdminLayout";
+}
+
+<div class="bg-white rounded-xl shadow-soft">
+    <div class="table-responsive">
+        <table class="table table-custom mb-0">
+            <thead>
+                <tr>
+                    <th>Khách hàng</th>
+                    <th>Liên hệ</th>
+                    <th>Số đơn</th>
+                    <th>Số bằng lái</th>
+                    <th>Ngày đăng ký</th>
+                    <th>Trạng thái</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var u in Model)
+                {
+                    <tr>
+                        <td>
+                            <div class="d-flex align-items-center gap-2">
+                                <div class="review-avatar" style="width:38px;height:38px;font-size:.9rem;">
+                                    @u.FullName.FirstOrDefault()
+                                </div>
+                                <div>
+                                    <div class="fw-semibold">@u.FullName</div>
+                                    <small class="text-muted">@u.Email</small>
+                                </div>
+                            </div>
+                        </td>
+                        <td>
+                            <div>@u.Phone</div>
+                            <small class="text-muted" style="max-width:150px;display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">@u.Address</small>
+                        </td>
+                        <td><span class="badge bg-primary rounded-pill">@u.Bookings.Count đơn</span></td>
+                        <td>
+                            @if (string.IsNullOrEmpty(u.LicenseNo))
+                            {
+                                <span class="text-muted">Chưa cập nhật</span>
+                            }
+                            else
+                            {
+                                @u.LicenseNo
+                            }
+                        </td>
+                        <td><small>@u.CreatedAt.ToString("dd/MM/yyyy")</small></td>
+                        <td>
+                            <span class="badge bg-@(u.IsActive ? "success" : "secondary")">
+                                @(u.IsActive ? "Hoạt động" : "Khóa")
+                            </span>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

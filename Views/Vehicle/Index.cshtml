@@ -1,0 +1,202 @@
+@model VehicleRental.Models.VehicleSearchViewModel
+@{
+    ViewData["Title"] = "Danh sách xe cho thuê";
+}
+
+<div class="page-hero">
+    <div class="container">
+        <h1><i class="fas fa-car me-3 text-warning"></i>Thuê xe</h1>
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="/" class="text-warning">Trang chủ</a></li>
+                <li class="breadcrumb-item active text-white-50">Danh sách xe</li>
+            </ol>
+        </nav>
+    </div>
+</div>
+
+<div class="container py-5">
+    <div class="row g-4">
+        <!-- FILTER SIDEBAR -->
+        <div class="col-lg-3">
+            <div class="filter-card">
+                <form asp-action="Index" method="get" id="filterForm">
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <h5 class="fw-bold mb-0">Bộ lọc</h5>
+                        <a href="/Vehicle" class="text-accent small">Xóa lọc</a>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold small">Tìm kiếm</label>
+                        <input type="text" name="Keyword" class="form-control form-control-sm"
+                               placeholder="Tên xe, hãng..." value="@Model.Keyword" />
+                    </div>
+
+                    <div class="mb-3">
+                        <h6>Loại xe</h6>
+                        @foreach (var t in Model.VehicleTypes)
+                        {
+                            <div class="form-check mb-1">
+                                <input class="form-check-input" type="radio" name="TypeId"
+                                       value="@t.TypeId" id="type_@t.TypeId"
+                                       @(Model.TypeId == t.TypeId ? "checked" : "") onchange="this.form.submit()">
+                                <label class="form-check-label small" for="type_@t.TypeId">
+                                    <i class="fas @t.IconClass text-warning me-1"></i>@t.TypeName
+                                </label>
+                            </div>
+                        }
+                    </div>
+
+                    <div class="mb-3">
+                        <h6>Hãng xe</h6>
+                        <select name="BrandId" class="form-select form-select-sm" onchange="this.form.submit()">
+                            <option value="">Tất cả hãng</option>
+                            @foreach (var b in Model.Brands)
+                            {
+                                if (Model.BrandId == b.BrandId)
+                                {
+                                    <option value="@b.BrandId" selected>@b.BrandName</option>
+                                }
+                                else
+                                {
+                                    <option value="@b.BrandId">@b.BrandName</option>
+                                }
+                            }
+                        </select>
+                    </div>
+
+                    <div class="mb-3">
+                        <h6>Loại nhiên liệu</h6>
+                        <select name="FuelType" class="form-select form-select-sm" onchange="this.form.submit()">
+                            <option value="">Tất cả</option>
+                            @if (Model.FuelType == "Xăng") { <option value="Xăng" selected>Xăng</option> } else { <option value="Xăng">Xăng</option> }
+                            @if (Model.FuelType == "Dầu") { <option value="Dầu" selected>Dầu</option> } else { <option value="Dầu">Dầu</option> }
+                            @if (Model.FuelType == "Điện") { <option value="Điện" selected>Điện</option> } else { <option value="Điện">Điện</option> }
+                        </select>
+                    </div>
+
+                    <div class="mb-3">
+                        <h6>Số hộp</h6>
+                        <select name="Transmission" class="form-select form-select-sm" onchange="this.form.submit()">
+                            <option value="">Tất cả</option>
+                            @if (Model.Transmission == "Số tự động") { <option value="Số tự động" selected>Số tự động</option> } else { <option value="Số tự động">Số tự động</option> }
+                            @if (Model.Transmission == "Số sàn") { <option value="Số sàn" selected>Số sàn</option> } else { <option value="Số sàn">Số sàn</option> }
+                        </select>
+                    </div>
+
+                    <div class="mb-3">
+                        <h6>Giá (đồng/ngày)</h6>
+                        <div class="row g-2">
+                            <div class="col-6">
+                                <input type="number" name="MinPrice" class="form-control form-control-sm"
+                                       placeholder="Từ" value="@Model.MinPrice" />
+                            </div>
+                            <div class="col-6">
+                                <input type="number" name="MaxPrice" class="form-control form-control-sm"
+                                       placeholder="Đến" value="@Model.MaxPrice" />
+                            </div>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn btn-accent w-100 btn-sm">
+                        <i class="fas fa-filter me-1"></i>Áp dụng
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <!-- VEHICLE LIST -->
+        <div class="col-lg-9">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <div class="text-muted">
+                    Tìm thấy <strong class="text-dark">@Model.Vehicles.Count</strong> phương tiện
+                </div>
+                <select class="form-select form-select-sm w-auto" onchange="window.location.href='?SortBy='+this.value">
+                    @if (Model.SortBy == "price_asc") { <option value="price_asc" selected>Giá thấp - cao</option> } else { <option value="price_asc">Giá thấp - cao</option> }
+                    @if (Model.SortBy == "price_desc") { <option value="price_desc" selected>Giá cao - thấp</option> } else { <option value="price_desc">Giá cao - thấp</option> }
+                    @if (Model.SortBy == "newest") { <option value="newest" selected>Mới nhất</option> } else { <option value="newest">Mới nhất</option> }
+                    @if (Model.SortBy == "name_asc") { <option value="name_asc" selected>Tên A-Z</option> } else { <option value="name_asc">Tên A-Z</option> }
+                </select>
+            </div>
+
+            @if (!Model.Vehicles.Any())
+            {
+                <div class="text-center py-5">
+                    <i class="fas fa-search fa-4x text-muted d-block mb-3 opacity-25"></i>
+                    <h5 class="text-muted">Không tìm thấy xe phù hợp</h5>
+                    <p class="text-muted small">Hãy thử thay đổi bộ lọc tìm kiếm</p>
+                    <a href="/Vehicle" class="btn btn-accent">Xem tất cả xe</a>
+                </div>
+            }
+            else
+            {
+                <div class="row g-4">
+                    @foreach (var v in Model.Vehicles)
+                    {
+                        <div class="col-sm-6 col-xl-4">
+                            <div class="vehicle-card card h-100">
+                                <div class="card-img-wrapper">
+                                    @if (!string.IsNullOrEmpty(v.DisplayImageUrl))
+                                    {
+                                        <img src="@v.DisplayImageUrl" alt="@v.ModelName" />
+                                    }
+                                    else
+                                    {
+                                        <div class="no-vehicle-img">
+                                            <i class="fas @v.VehicleType?.IconClass fa-3x"></i>
+                                        </div>
+                                    }
+                                    <span class="badge-status badge bg-@v.StatusBadge">@v.StatusText</span>
+                                </div>
+                                <div class="card-body d-flex flex-column">
+                                    <div class="vehicle-brand">@v.Brand?.BrandName • @v.VehicleType?.TypeName</div>
+                                    <h6 class="vehicle-name">@v.ModelName</h6>
+                                    <div class="vehicle-specs">
+                                        @if (v.Seats.HasValue) { <span><i class="fas fa-user-friends"></i>@v.Seats chỗ</span> }
+                                        @if (!string.IsNullOrEmpty(v.FuelType)) { <span><i class="fas fa-gas-pump"></i>@v.FuelType</span> }
+                                        @if (!string.IsNullOrEmpty(v.Transmission)) { <span><i class="fas fa-cog"></i>@v.Transmission</span> }
+                                    </div>
+                                    <div class="d-flex align-items-center gap-2 mb-2">
+                                        <div class="stars">
+                                            @{ var avgR = v.Reviews.Any() ? v.Reviews.Average(r => r.Rating) : 0; }
+                                            @for (int i = 1; i <= 5; i++)
+                                            {
+                                                if (i <= Math.Round(avgR))
+                                                {
+                                                    <i class="fas fa-star"></i>
+                                                }
+                                                else
+                                                {
+                                                    <i class="fas fa-star opacity-25"></i>
+                                                }
+                                            }
+                                        </div>
+                                        <small class="text-muted">(@v.Reviews.Count đánh giá)</small>
+                                    </div>
+                                    <div class="mt-auto">
+                                        <div class="vehicle-price">
+                                            @v.PricePerDay.ToString("N0")đ<small>/ngày</small>
+                                        </div>
+                                        @if (v.PricePerHour.HasValue)
+                                        {
+                                            <small class="text-muted">@v.PricePerHour?.ToString("N0")đ/giờ</small>
+                                        }
+                                        <div class="d-flex gap-2 mt-2">
+                                            <a asp-controller="Vehicle" asp-action="Details" asp-route-id="@v.VehicleId"
+                                               class="btn btn-outline-secondary btn-sm @(v.Status == "Available" ? "flex-fill" : "w-100")">Chi tiết</a>
+                                            @if (v.Status == "Available")
+                                            {
+                                                <a asp-controller="Booking" asp-action="Create" asp-route-vehicleId="@v.VehicleId"
+                                                   class="btn btn-accent btn-sm flex-fill">Đặt xe</a>
+                                            }
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    }
+                </div>
+            }
+        </div>
+    </div>
+</div>

@@ -1,0 +1,101 @@
+@model VehicleRental.Models.Booking
+@{
+    ViewData["Title"] = "Đơn thuê #" + Model.BookingId;
+    ViewData["ActiveMenu"] = "bookings";
+    Layout = "_AdminLayout";
+}
+
+<div class="row g-4">
+    <div class="col-lg-8">
+        <div class="bg-white rounded-xl shadow-soft p-4 mb-4">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <h5 class="fw-bold mb-0">Thông tin đơn thuê #@Model.BookingId</h5>
+                <span class="badge bg-@Model.StatusBadge fs-6">@Model.StatusText</span>
+            </div>
+            <div class="row g-3">
+                <div class="col-md-6"><div class="text-muted small">Khách hàng</div><div class="fw-semibold">@Model.User?.FullName</div><div class="text-muted small">@Model.User?.Email | @Model.User?.Phone</div></div>
+                <div class="col-md-6">
+                    <div class="text-muted small">Phương tiện</div>
+                    <div class="fw-semibold">@Model.Vehicle?.ModelName</div>
+                    <div class="text-muted small mb-2">@Model.Vehicle?.Brand?.BrandName · @Model.Vehicle?.LicensePlate</div>
+                    @if (Model.Vehicle != null)
+                    {
+                        <div><span class="text-muted small">Trạng thái xe (đồng bộ hệ thống): </span><span class="badge bg-@Model.Vehicle.StatusBadge">@Model.Vehicle.StatusText (@Model.Vehicle.Status)</span></div>
+                    }
+                </div>
+                <div class="col-md-6"><div class="text-muted small">Ngày bắt đầu</div><div class="fw-semibold">@Model.StartDate.ToString("dd/MM/yyyy")</div></div>
+                <div class="col-md-6"><div class="text-muted small">Ngày kết thúc</div><div class="fw-semibold">@Model.EndDate.ToString("dd/MM/yyyy") (@Model.TotalDays ngày)</div></div>
+                @if (!string.IsNullOrEmpty(Model.PickupLocation)) { <div class="col-md-6"><div class="text-muted small">Nhận xe</div><div class="fw-semibold">@Model.PickupLocation</div></div> }
+                @if (!string.IsNullOrEmpty(Model.Note)) { <div class="col-12"><div class="text-muted small">Ghi chú</div><div>@Model.Note</div></div> }
+            </div>
+        </div>
+
+        <!-- Update Status -->
+        @if (Model.Status != "Completed" && Model.Status != "Cancelled")
+        {
+            <div class="bg-white rounded-xl shadow-soft p-4">
+                <h5 class="fw-bold mb-3">Cập nhật trạng thái</h5>
+                <div class="d-flex gap-2 flex-wrap">
+                    @if (Model.Status == "Pending")
+                    {
+                        <form asp-action="UpdateBookingStatus" method="post" class="d-inline">
+                            @Html.AntiForgeryToken()
+                            <input type="hidden" name="id" value="@Model.BookingId" />
+                            <input type="hidden" name="status" value="Confirmed" />
+                            <button type="submit" class="btn btn-success">
+                                <i class="fas fa-check me-2"></i>Xác nhận đơn
+                            </button>
+                        </form>
+                    }
+                    @if (Model.Status == "Confirmed")
+                    {
+                        <form asp-action="UpdateBookingStatus" method="post" class="d-inline">
+                            @Html.AntiForgeryToken()
+                            <input type="hidden" name="id" value="@Model.BookingId" />
+                            <input type="hidden" name="status" value="Active" />
+                            <button type="submit" class="btn btn-primary">
+                                <i class="fas fa-car me-2"></i>Bắt đầu thuê
+                            </button>
+                        </form>
+                    }
+                    @if (Model.Status == "Active")
+                    {
+                        <form asp-action="UpdateBookingStatus" method="post" class="d-inline">
+                            @Html.AntiForgeryToken()
+                            <input type="hidden" name="id" value="@Model.BookingId" />
+                            <input type="hidden" name="status" value="Completed" />
+                            <button type="submit" class="btn btn-success">
+                                <i class="fas fa-flag-checkered me-2"></i>Hoàn thành
+                            </button>
+                        </form>
+                    }
+                    <form asp-action="UpdateBookingStatus" method="post" class="d-inline">
+                        @Html.AntiForgeryToken()
+                        <input type="hidden" name="id" value="@Model.BookingId" />
+                        <input type="hidden" name="status" value="Cancelled" />
+                        <button type="submit" class="btn btn-danger" onclick="return confirm('Xác nhận hủy đơn hàng này?')">
+                            <i class="fas fa-times me-2"></i>Hủy đơn
+                        </button>
+                    </form>
+                </div>
+            </div>
+        }
+    </div>
+
+    <div class="col-lg-4">
+        <div class="booking-summary mb-4">
+            <h5 class="fw-bold mb-4"><i class="fas fa-receipt me-2 text-warning"></i>Thanh toán</h5>
+            <div class="price-row"><span>Tạm tính</span><span>@Model.BaseAmount.ToString("N0")đ</span></div>
+            @if (Model.DiscountAmount > 0) { <div class="price-row" style="color:#28a745;"><span>Giảm giá (@Model.Promotion?.PromoCode)</span><span>-@Model.DiscountAmount.ToString("N0")đ</span></div> }
+            <div class="price-row total"><span>Tổng cộng</span><span>@Model.TotalAmount.ToString("N0")đ</span></div>
+            @foreach (var p in Model.Payments)
+            {
+                <div class="mt-3 pt-3 border-top border-secondary">
+                    <div class="price-row"><span>PT thanh toán</span><span>@p.PaymentMethod</span></div>
+                    <div class="price-row"><span>TT</span><span class="badge bg-@(p.PaymentStatus == "Success" ? "success" : "warning")">@(p.PaymentStatus == "Success" ? "Đã TT" : "Chờ TT")</span></div>
+                </div>
+            }
+        </div>
+        <a asp-action="Bookings" class="btn btn-outline-secondary w-100">← Quay lại danh sách</a>
+    </div>
+</div>

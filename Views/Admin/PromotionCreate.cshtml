@@ -1,0 +1,77 @@
+@model VehicleRental.Models.PromotionFormViewModel
+@{
+    ViewData["Title"] = "Thêm khuyến mãi";
+    ViewData["ActiveMenu"] = "promotions";
+    Layout = "_AdminLayout";
+}
+
+<div class="mb-3">
+    <a asp-action="Promotions" class="btn btn-outline-secondary btn-sm"><i class="fas fa-arrow-left me-1"></i>Danh sách khuyến mãi</a>
+</div>
+
+<div class="bg-white rounded-xl shadow-soft p-4">
+    <h5 class="fw-bold mb-4"><i class="fas fa-plus-circle text-warning me-2"></i>Thêm khuyến mãi mới</h5>
+    <form asp-action="PromotionCreate" method="post">
+        @Html.AntiForgeryToken()
+        <div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
+        <div class="row g-3">
+            <div class="col-md-4">
+                <label asp-for="PromoCode" class="form-label fw-semibold">Mã khuyến mãi <span class="text-danger">*</span></label>
+                <input asp-for="PromoCode" class="form-control text-uppercase" placeholder="VD: WELCOME10" />
+                <span asp-validation-for="PromoCode" class="text-danger small"></span>
+            </div>
+            <div class="col-md-8">
+                <label asp-for="Description" class="form-label fw-semibold">Mô tả</label>
+                <input asp-for="Description" class="form-control" placeholder="Mô tả ngắn" />
+            </div>
+            <div class="col-md-4">
+                <label asp-for="DiscountType" class="form-label fw-semibold">Loại giảm</label>
+                <select asp-for="DiscountType" class="form-select">
+                    <option value="Percent">Phần trăm (%)</option>
+                    <option value="Fixed">Số tiền cố định (đ)</option>
+                </select>
+            </div>
+            <div class="col-md-4">
+                <label asp-for="DiscountValue" class="form-label fw-semibold">Giá trị giảm</label>
+                <input asp-for="DiscountValue" class="form-control" type="number" step="0.01" min="0" />
+                <span asp-validation-for="DiscountValue" class="text-danger small"></span>
+            </div>
+            <div class="col-md-4">
+                <label asp-for="MinOrderValue" class="form-label fw-semibold">Đơn tối thiểu (đ)</label>
+                <input asp-for="MinOrderValue" class="form-control" type="number" step="1000" min="0" />
+                <span asp-validation-for="MinOrderValue" class="text-danger small"></span>
+            </div>
+            <div class="col-md-4">
+                <label asp-for="MaxDiscount" class="form-label fw-semibold">Giảm tối đa (đ, tùy chọn)</label>
+                <input asp-for="MaxDiscount" class="form-control" type="number" step="1000" min="0" />
+                <span asp-validation-for="MaxDiscount" class="text-danger small"></span>
+            </div>
+            <div class="col-md-4">
+                <label asp-for="UsageLimit" class="form-label fw-semibold">Giới hạn lượt (để trống = không giới hạn)</label>
+                <input asp-for="UsageLimit" class="form-control" type="number" min="1" />
+                <span asp-validation-for="UsageLimit" class="text-danger small"></span>
+            </div>
+            <div class="col-md-4">
+                <label asp-for="IsActive" class="form-label fw-semibold">Kích hoạt</label>
+                <div class="form-check form-switch mt-2">
+                    <input asp-for="IsActive" class="form-check-input" type="checkbox" />
+                    <label class="form-check-label" asp-for="IsActive">Đang hoạt động</label>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <label asp-for="StartDate" class="form-label fw-semibold">Ngày bắt đầu</label>
+                <input asp-for="StartDate" class="form-control" type="date" />
+                <span asp-validation-for="StartDate" class="text-danger small"></span>
+            </div>
+            <div class="col-md-6">
+                <label asp-for="EndDate" class="form-label fw-semibold">Ngày kết thúc</label>
+                <input asp-for="EndDate" class="form-control" type="date" />
+                <span asp-validation-for="EndDate" class="text-danger small"></span>
+            </div>
+        </div>
+        <div class="mt-4">
+            <button type="submit" class="btn btn-accent fw-bold"><i class="fas fa-save me-2"></i>Lưu</button>
+            <a asp-action="Promotions" class="btn btn-outline-secondary ms-2">Hủy</a>
+        </div>
+    </form>
+</div>
